@@ -19,6 +19,7 @@ newTalent{
     points = 1,
     mode = "activated",
     no_energy = true,       -- 不耗行動、不設 mana，任何職業都能用
+    no_unlearn_last = true,
     cooldown = 20,
     no_npc_use = true,
     image = "talents/arcane_power.png",
@@ -68,6 +69,7 @@ newTalent{
     points = 1,
     mode = "activated",
     no_energy = true,
+    no_unlearn_last = true,
     cooldown = 30,
     no_npc_use = true,
     image = "talents/arcane_power.png",
@@ -75,13 +77,17 @@ newTalent{
     -- 抽成函式，方便 console 直接測。回傳成品或 nil。
     doCraft = function(self, t)
         local inv = self:getInven("INVEN")
-        -- 收集背包裡的寶石（連同其 inventory index）
-        local gems = {}
+        -- 按每顆（不是每個 stack）計算材料；index 降序移除，避免位移。
+        local gems, need = {}, t.getCost(self, t)
         for i, o in ipairs(inv) do
-            if o.type == "gem" then gems[#gems + 1] = { o = o, i = i } end
+            if o.type == "gem" and need > 0 then
+                local take = math.min(o:getNumber(), need)
+                gems[#gems + 1] = { i = i, n = take }
+                need = need - take
+            end
         end
-        if #gems < t.getCost(self, t) then
-            game.logPlayer(self, "#LIGHT_RED#煉製需要至少 %d 顆寶石（背包只有 %d）。", t.getCost(self, t), #gems)
+        if need > 0 then
+            game.logPlayer(self, "#LIGHT_RED#煉製需要至少 %d 顆寶石。", t.getCost(self, t))
             return nil
         end
         -- 產出一顆隨機寶石（依當前關卡等級）
@@ -90,12 +96,22 @@ newTalent{
             game.logPlayer(self, "#LIGHT_RED#煉製失敗：找不到可產出的寶石。")
             return nil
         end
-        -- 從後往前扣，避免 index 位移
-        for k = t.getCost(self, t), 1, -1 do
-            self:removeObject(inv, gems[k].i, true)
+        local removed = {}
+        for k = #gems, 1, -1 do
+            local o = self:removeObject(inv, gems[k].i, gems[k].n)
+            if not o then
+                for _, old in ipairs(removed) do self:addObject(inv, old, true) end
+                game.logPlayer(self, "#LIGHT_RED#煉製失敗：材料未能取出，已回復。")
+                return nil
+            end
+            removed[#removed + 1] = o
         end
         out:identify(true)
-        self:addObject(inv, out)
+        if not self:addObject(inv, out) then
+            for _, old in ipairs(removed) do self:addObject(inv, old, true) end
+            game.logPlayer(self, "#LIGHT_RED#煉製失敗：背包沒有空位，材料已退回。")
+            return nil
+        end
         game.logPlayer(self, "#LIGHT_GREEN#你消耗 %d 顆寶石，煉出了 %s。", t.getCost(self, t), out:getName{do_colour = true, no_count = true})
         return out
     end,
