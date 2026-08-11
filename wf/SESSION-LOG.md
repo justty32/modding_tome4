@@ -24,7 +24,7 @@
     留到能碰 Manjaro 開發機時再動工。
   - orario §10 剩三題未答（做到第幾卷、巴別塔幾層、原文素材整理），見 [WAIT_USER.md](WAIT_USER.md)。
 
-- **2026-08-03 新 spec：[型月魔術體系 fate-magecraft](workflows/specs/fate-magecraft-design.md)**
+- **2026-08-11 型月魔術體系進到可動工計畫：[fate-magecraft](workflows/plans/fate-magecraft.md)**
   - 使用者構想：FGO 世界觀的魔術體系，**全新、與 ToME 天賦體系不同**，位置**在歐拉麗隔壁**
     （Eyal 大地圖 (28,18)，待複驗）。
   - 本次對話已拍板兩題：**玩法主軸＝兩層都要**（自己是魔術師＋能召喚英靈）、
@@ -33,11 +33,14 @@
     魔力戰鬥中不回／全域回路過熱取代逐技能冷卻／刻印槽有限可重組。
   - 技術核心是 **8 個泛用「刻印槽」天賦 + 行為存在 actor 資料裡**——繞開
     「天賦定義是全域靜態、不能執行期生成」（`E/interface/ActorTalents.lua:26,91`）。
-  - **⚠️ 這份 spec 寫於辦公室 Windows 機，`vendor/` 是空的、無法複驗任何行號。**
-    §11 有 7 項複驗清單，其中 #1（`max_od` 吃不吃 `addTemporaryValue`）與
-    #2（有沒有多回合詠唱的原版前例）**沒結論就別開工**。
-  - **工序**：它是通用框架的第二個使用者，建議排在 Falna v0.7 之後。
-    §16 有 5 題待使用者決定，見 [WAIT_USER.md](WAIT_USER.md)。
+  - **本輪修正**：回路 quantity / quality 是先天不變，後天成長另立 `control`；
+    144 個理論組合須走 valid matrix，不以換色傷害硬湊。
+  - §11 的 7 項複驗已改為版本 gate：v0.1 只等 resource、v0.2 等 hotkey、v0.3 等詠唱回呼／自傷，
+    世界座標與從者 `max_od` 不再誤卡核心垂直切片。
+  - **工序已依 2026-08-11 使用者新優先序調整**：先做獨立 `tome-magecraft` v0.1–v0.3，
+    不先抽共用框架；等它與 Falna 都各有跑通案例後才抽象化。
+  - 已新增逐檔、逐 probe 的 [實作計畫](workflows/plans/fate-magecraft.md)。目前 Windows 工作區
+    缺 `vendor` 與 luajit，所以下一步是下載完成後先跑 Task 1 的 v0.1 gate。
 
 - **2026-08-01 `tome-director` v0.2：依實機回報大改，但還沒有任何劇情用它**
   - 讓 NPC 照腳本表演的可重用框架。38 項自我驗證通過、verify 8/8、已 deploy。

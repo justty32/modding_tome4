@@ -21,7 +21,7 @@ idea → roadmap → spec → plan → feature-dev
 
 | 計畫 | 出計畫日期 | 對應 spec | 狀態 |
 |------|------------|-----------|------|
-| 無 | - | - | - |
+| [型月式組成魔術 fate-magecraft](fate-magecraft.md) | 2026-08-11 | [fate-magecraft-design](../specs/fate-magecraft-design.md) | v0.1–v0.3 可動工；等 vendor / luajit 執行引擎 gate |
 
 ## 何時不用
 
