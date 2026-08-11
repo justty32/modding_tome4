@@ -12,17 +12,17 @@
 > visuals-and-sounds 拆檔、witchwood 實機驗證、runewright 特效稽核。見 git log。
 > **這裡只留還沒完成的。**
 
-- **2026-08-03 兩題最關鍵的定案，`tome-orario` v0.5「Falna」可以開工**
+- **2026-08-11 `tome-fall-from-heaven` 暫停**
+  - 使用者已實機試玩並判定目前效果很差；大地圖、中層與戰術層後續全部暫停，
+    不再列人眼驗收或近期開發項。
+
+- **2026-08-11 `tome-orario` 暫停**
   - **玩家是誰**（orario §4）：**B 同時代的另一名冒險者**。C（自己眷族的團長）沒有另外採用。
   - **三構想要不要合併**（orario §8）：**歐拉麗當試驗場**——先在歐拉麗把 Falna 做出來、
     跑得通再抽成通用框架。[organic-talents-design.md](workflows/specs/organic-talents-design.md)
     與 [crafting-professions-design.md](workflows/specs/crafting-professions-design.md) 的獨立
     實作**暫不動工**，§6／§8 的細節問題留著但不急。
-  - **下一步**：orario spec §5（Falna：偉業升級／五能力值／魔石經濟／技能覺醒／眷族）
-    是接下來要落地的部分，且要接上 §4 定案後的「玩家＝另一名冒險者」設定。
-    這需要實際開發環境（`vendor/` + luajit + verify.sh），本機 Windows 辦公室機器缺兩者，
-    留到能碰 Manjaro 開發機時再動工。
-  - orario §10 剩三題未答（做到第幾卷、巴別塔幾層、原文素材整理），見 [WAIT_USER.md](WAIT_USER.md)。
+  - 使用者實機判定目前效果很差，Falna v0.5 與其餘內容全部暫停；不再列為下一步或待答項。
 
 - **2026-08-11 型月魔術體系進到可動工計畫：[fate-magecraft](workflows/plans/fate-magecraft.md)**
   - 使用者構想：FGO 世界觀的魔術體系，**全新、與 ToME 天賦體系不同**，位置**在歐拉麗隔壁**
@@ -89,12 +89,12 @@
 - **本 repo 沒有 LICENSE**（重整時刪掉的那份是舊模板的「Private/internal-use template」，
   不是本工作的授權）。repo 是公開的，要不要補一份真的由使用者決定。
 
-- **2026-07-29 addon 升格 dist 計畫（6 個夠格，仍卡關）**
+- **2026-08-11 addon 升格 dist 計畫（不再卡手感／平衡）**
   - 批次：runewright / runeisles / talent-tutor / relics / crafting / companions
-  - **唯一卡關**：runewright 的實機手感/平衡驗證（見 [WAIT_USER.md](WAIT_USER.md)）。
+  - 使用者決定所有職業的技能手感／數值平衡先不管，不再作為升格卡關。
     其他 5 個 verify.sh 綠燈即可升。
-  - 注意：runewright 2026-08-01 剛修好一個「整個職業載入不起來」的 bug
-    （`require("data.…")` 用在私有掛載點上），升格前值得再實機看一次。
+  - runewright 遠端 `82b595d..6e0685d` 沒有改美術資源；只有 Thurisaz 的
+    `stone_spikes` 命中特效改在彈體實際停止格結算。這項可日後順手人眼確認，不阻擋升格。
   - 步驟：
     ```bash
     cd ~/repo/moddings/tome4

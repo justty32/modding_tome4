@@ -12,16 +12,6 @@
 
 ## Open
 
-- **★ 用 `tools/run.sh` 開一次，確認滑鼠滾輪好了、而畫面沒被弄壞**（2026-08-06）。
-  成因與修法都已查清，見 [real-machine.md §5](../docs/knowledge/real-machine.md)。
-  **最終採用的是 `LD_PRELOAD` 補丁**（`tools/src/sdl_wheel_fix.c`），SDL 2.0.3 與整條渲染
-  路徑一個字節都沒動，所以理論上不可能再白畫面。已編好，`tools/run.sh` 會自動掛。
-  **要你判斷的是**：滾輪在四處（清單／訊息列／天賦樹／快捷列換頁）是否都活了、
-  畫面／技能圖標一切正常。（若滑鼠有橫向滾輪，順手看看它是不是也活了。）
-  走過的兩條死路別再試：**換成 sdl2-compat** → 貼圖壞；**換成真 SDL2 2.32** → 你實測全白；
-  **Steam 啟動選項** → pressure-vessel 會重建環境，塞不進去。
-  ⚠️ `tools/run.sh` 會在你桌面開視窗，**agent 執行前必須先問你**。
-
 - **要不要追 `tome-steamwitch` 的建角崩潰？**（2026-08-06 使用者實機撞到）
   `Lua Error: ActorTalents.lua:553: Learning unknown talent: nil`，
   來自 `data-steamwitch/talents/magic/mysticbirthright.lua:125` 的 `on_learn`
@@ -31,22 +21,6 @@
   沒有夾帶副本、`tome-steamwitch-zh` 只有一個 locale 檔。所以是**你那 45 個 addon 的
   載入期干擾**，要繼續查只能逐個關 addon 二分。**要不要花這個時間由你決定。**
 
-- **實機看 Fall from Heaven 大地圖與中層 import**（2026-08-08）。
-  已拆 `/home/lorkhan/Downloads/FallfromHeaven2041n.exe`，分析與索引在
-  [ffh-import](workflows/investigation/findings/ffh-import/README.md)。
-  已做 `tome-fall-from-heaven` 第一版：把 Civ4 劇本
-  `Assets/XML/Scenarios/The Black Tower.CivBeyondSwordWBSave` 轉成 ToME 第二張 wilderness 大地圖
-  `Erebus: The Black Tower`，並抽出 9 座城市與 1 個 Lanun 登陸營地資料表。
-  目前 `C` 城市格可進 `fall-from-heaven+city` 原型，`S` 起始格可進
-  `fall-from-heaven+landing-camp` 原型；也有第一版大地圖 AI tick，能讓城市生產 warband、
-  並把 AI 部隊投影成 worldmap marker；
-  部隊朝敵城移動。第一批 FFH DDS unit button 已轉 PNG 並接到地標圖示；
-  3D `.nif` 目前有 manifest，且其中 8 個已有 texture-derived proxy sprite，尚待 renderer 轉成真正 2D sprite。已 `lint`、`verify`、無頭底層生成測試、`probe ffh_ai_step`、
-  `build`，並已 `tools/deploy.sh tome-fall-from-heaven` 到真 home。
-  **要你判斷的是**：大地圖視覺是否像 FFH、地形轉譯是否合理、入口位置是否合適、
-  城市/登陸營地中層原型的空間尺度與氣氛是否對。AI 已驗證載入與生成，
-  但不替你做人眼畫面與遊玩節奏判斷。
-
 - **★ 三份設計方案，兩題最關鍵的已拍板（2026-08-03），還剩細節待答**：
   1. ✅ **玩家是誰**（orario §4）：**B 同時代的另一名冒險者**。
   2. ✅ **三構想要不要合併**（orario §8）：**歐拉麗當試驗場**——先在歐拉麗做出 Falna，
@@ -55,8 +29,6 @@
      （優先序排在 Falna 之後，不急）。
   4. 待答：[生產職業](workflows/specs/crafting-professions-design.md) §8：先做哪個職業、佔不佔天賦點
      （同上，不急）。
-  5. 待答：[歐拉麗完全版](workflows/specs/orario-complete-design.md) §10 剩餘三題——做到第幾卷、
-     巴別塔幾層、原文素材整理。
 
 - **型月魔術體系 v0.3 完成後，實機判斷多回合詠唱手感**（尚未到期）。
   2026-08-11 已把不影響垂直切片的五題改成可替換開發預設，見
@@ -64,16 +36,6 @@
   真正必須由你判斷的是：最長 3 回合的詠唱有沒有策略感、受擊中斷且不退 Od 是否太殘酷、
   一池只能施放約 3–5 次是否太短，以及刻印盤是否真的比固定天賦清單更像「自己組術式」。
   v0.3 做完會停在這個 gate；你回覆前不做 v0.4 以後內容。
-
-- **實機看一下歐拉麗**（市集三家店 + 三個眷族據點）。**已 deploy。**
-  2026-08-01 修掉「入口被牆擋住進不去」：三棟建築原本被畫成密閉 3x3 盒子，
-  傳送門格本身沒問題、周圍八格全是 HARDWALL。已在南牆開門口，
-  並因為 zone 是 `persistent`（光改地圖對現有存檔無效）加了進場遷移。
-  證據：六個方向的 A\* 全部有路、真的逐格走進去又走回來、三家店走得到也開得起來、
-  verify 22/22、0 Lua Error。
-  **要你判斷的是**：店裡賣的東西合不合理（進貨 filter 是 pi 挑的）、
-  三個據點的氛圍與文案（世界觀取材《地錯》但沒還原人物）、
-  見面禮 30/50/40 金幣會不會太甜。
 
 - **看一下演出系統的節奏**（`tome-director` v0.2）。**已 deploy。**
   2026-08-01 依實機回報改了兩件事：**演出不再吃回合**（原本一段過場跑掉幾千上萬回合，
@@ -109,37 +71,10 @@
 
 
 
-- **實機確認女巫（手感／平衡）**。無頭測試證明：建角成功（Cornac/Witch）、草藥樹四技註冊、
-  被動生效（毒/疾病免疫 20%、治療加成 +10%）、生命藥露回血（90→55→90＋regen）、
-  女巫魔藥命中並毒殺 16HP 棕蛇（log：`巨型棕蛇中毒了`）。
-  畫面、手感、數值平衡必須人眼看。
-  已佈署 `tools/deploy.sh witch`（`~/.t-engine/4.0/addons/tome-witch/`），
-  移除 `tools/deploy.sh witch --undeploy`。進遊戲選 class 分類「女巫」（Cornac/Witch）即可。
-  目前只有草藥一棵樹（起手 3 點、升級會沒地方花點數是已知限制）。
-
-- **盧恩術士特效殘留：稽核完畢，源碼裡沒有誤用——但查出 addon 當時是壞的**（2026-08-01）。
-  15 個粒子呼叫點逐一回原始檔複驗：3 處 `arcane_power` 全是正確的
-  `addParticles`／`removeParticles` 配對，`projectile()` 第 6 參數全是命中粒子，
-  沒有女巫那種誤用。無頭實測 11 主動＋2 持續＋1 定時效果殘留數全回 0，
-  且用「故意製造殘留」的正對照證明量尺有效。
-  **真正的問題是別的**：`require("data.…")` 用在私有掛載點上，讓 hook 第 19 行就爆，
-  整個職業沒註冊（已修，lint + verify 8/8 複驗過，知識已進 `addon-loading.md`）。
-  → **要你做的**：實機看這五點，確認畫面上真的沒殘影（AI 不讀圖）。
-    1. 開著 ᛉ Algiz 或 ᚹ Wunjo 走幾步——光環要**跟著人走**，不能留原地；關掉要**立刻消失**。
-    2. ᚲ Kenaz / ᚺ Hagalaz 對遠處放，走開再走回來——落點不該有殘留亮點。
-    3. ᛊ Sowilo 光束打完，路徑上不該留光。
-    4. 開著持續技存檔→離開→讀檔，光環數不該變多。
-    5. **反向問題**：ᛖ Ehwaz／ᚲ Kenaz／ᛟ Othala 的 buff 光環分別用 `ball_teleport`／
-       `ball_fire`／`ball_arcane`（`data/timed_effects.lua:42,67,91`），這三個粒子**自己會停**，
-       所以 buff 還在但光環一兩秒後就沒了。這是「該有的沒有」，要不要改成持續型是設計決定，agent 沒動。
-
-- **實機確認盧恩術士（手感／平衡）**。無頭測試只能證明 addon 載入、定義註冊成功、沒有 Lua Error；
-  畫面、手感、數值平衡必須人眼看。
-  佈署 `tools/deploy.sh runewright`（裝到 `~/.t-engine/4.0/addons/tome-runewright/`），
-  移除 `tools/deploy.sh runewright --undeploy`。進遊戲選 Mage → 子職業應出現「盧恩術士」。
-  機制正確性已實機驗過（充能 13/13 → 0/13、泉湧共鳴讓法力回復 +0.5 顯示為 +1.00），
-  但數值好不好玩只有你能判斷——特別是 ᛏ Tiwaz 吃光充能換傷害倍率的節奏。
-  **這是 6 個 addon 升格 `self_mods/dist/` 批次的唯一卡關項**（見 [SESSION-LOG.md](SESSION-LOG.md)）。
+- **盧恩術士本輪唯一保留的人眼項：Thurisaz 命中特效位置**（2026-08-11）。
+  遠端 `82b595d..6e0685d` 沒有修改圖片或其他美術資源；唯一碰到粒子相關程式的是
+  `rw_thurisaz.lua`：`stone_spikes` 改在彈體實際停止格結算。若之後剛好開遊戲，確認石刺出現在
+  實際撞擊格即可；不驗手感／平衡，也不阻擋發佈。
 
 - **`Odyssey of The Summoner` 這個既有 addon 是壞的**，與本 repo 無關。
   它在 New Game 時必定拋 `EFF_EXHAUSTION` 重複定義的 Lua Error
@@ -149,15 +84,3 @@
 - **`.teaa` 暫存 build 的發佈策略未定**。`build/` 下的自製 addon 與
   `sub_proj/zh_mods/build/` 的 18 個在地化 `.teaa` 都屬「暫存 build，未升格 dist」，
   哪天要一起決定發佈策略。
-
-- **實機確認 Fall from Heaven 大地圖/戰術層雛形**。**已 deploy。**
-  目前 FFH 已能從 Civ4 `The Black Tower` worldbuilder 檔生成 84x52 ToME worldmap，
-  Eyal 入口、9 城、Lanun 登陸營地、城市/營地中層 zone、Civ-style world AI、
-  world unit sprite projection 都已接上。2026-08-08 追加：world unit 已升級為
-  ToME `WorldNPC` actor，遭遇會落到 `fall-from-heaven+skirmish` 戰術場景；
-  無頭 probe 證明 `placed=1 counted=1 actors=1 actor=true`，skirmish 場景生成
-  4 個 FFH proxy 敵人。再下一步已接上 skirmish → world AI 回寫：
-  `player_won` 會移除對應 world unit，probe 證明 `before=1 after=0 removed=true`；
-  `player_retreat` 會保留 world unit，只記錄 retreat log，probe 證明 `before=1 after=1 removed=false`。
-  **要你判斷的是**：FFH 大地圖比例、城市/營地/單位圖標可讀性、NIF texture proxy sprite 能不能先頂著用、
-  以及「撞 world unit 進 skirmish」這個節奏是否符合你想要的三層地圖設計。
