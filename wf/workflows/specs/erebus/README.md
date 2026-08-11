@@ -1,6 +1,12 @@
 # 設計方案：埃瑞布斯（tome-erebus）
 
-← [specs](../README.md)｜討論日期 2026-08-06｜狀態：**初步規劃，可行性未驗**
+← [specs](../README.md)｜討論日期 2026-08-06｜狀態：**Black Tower prototype 已落地；三層基礎未完成**
+
+→ 逐檔、逐 probe 的現役計畫：[Fall from Heaven 三層世界](../../plans/erebus-three-layer/README.md)
+
+> 2026-08-11 狀態校正：實際 addon 是 `self_mods/tome-fall-from-heaven/`，已有 L0 worldmap、
+> authored site 原型、world AI 與固定 skirmish。下列世界觀／內容取捨仍有效；技術順序、
+> state ownership 與驗收以現役 plan 為準。
 
 ```text
 Done when: 世界觀取材範圍定清楚、核心機制有引擎對應、內容切成可量產的重複單元、
@@ -62,7 +68,7 @@ Done when: 世界觀取材範圍定清楚、核心機制有引擎對應、內容
 | 04 | [分期與分工](04-buildout.md) | 期別、每期 Done when、平行契約要點 | 編排者 |
 | 05 | [待決事項](05-open-questions.md) | 待使用者決定 | 使用者 |
 | 06 | [引擎檢查清單](06-engine-checklist.md) | 新大地圖 addon 的引擎層必做事項 | 實作 agent |
-| 07 | 最小骨架 | 照 runeisles 抄一份新大陸要改什麼 ⏳ **產出中，尚未落檔** | 實作 agent |
+| 07 | [已落地 prototype finding](../../investigation/findings/ffh-import/analysis.md) | Black Tower 大地圖、site、world AI、skirmish 與 probe 實作結果 | 實作 agent |
 | 08 | [gameplots schema 沿用](08-gameplots-reuse.md) | 抽取庫的欄位能不能直接當內容表 | 定內容格式的人 |
 | 09 | [拆包 FFH 本體](09-source-mod-unpack.md) | 拿到 mod 本體後能取到什麼（**世界地圖可以直接轉**） | 回家後的第一個 agent |
 
@@ -79,6 +85,8 @@ Done when: 世界觀取材範圍定清楚、核心機制有引擎對應、內容
 
 ## 狀態
 
-- **可行性未驗。** 本份寫於辦公室 Windows 機（`vendor/` 空、無 luajit），
-  **沒有新增任何未複驗的行號**——引擎事實全部搬運 `docs/knowledge/` 既有結論。
-  [02 §6](02-mechanics.md) 是複驗清單，到 Manjaro 第一件事就是跑它。
+- 2026-08-08 已落地 `tome-fall-from-heaven` prototype，舊「完全未驗」狀態作廢；既有驗證摘要見
+  [FFH import finding](../../investigation/findings/ffh-import/analysis.md)。
+- 仍未完成的是任意荒野 L1、L1/L2 持久 instance、LRU、完整軍團三層鏈與 AC。
+- 2026-08-11 vendor 複驗發現現有 `game.ffh_ai` 不在 Game 存檔 allowlist；因此現役 plan 的
+  M0 save-roundtrip 是阻斷 gate，舊 verify 輸出不能替代它。
