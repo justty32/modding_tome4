@@ -42,9 +42,18 @@ Lua Error: /engine/dialogs/Chat.lua:134: attempt to index a nil value
 | `action(npc, player)` 先執行；它的**回傳值可以覆蓋 `jump`** | `E/dialogs/Chat.lua:103-110` |
 | `jump` 可以是字串，也可以是 `function(npc, player)` | `E/dialogs/Chat.lua:112-115` |
 | `action` + `jump` 同時給 → 執行完跳過去（可以做「學完留在同一頁」） | 同上 |
+| 一個 answer 沒有 `jump` 且 `action` 沒回傳新 id 時，選它會關閉對話 | `E/dialogs/Chat.lua:118-123` |
 
 **動態清單**：對話檔在**每次開啟對話時重新執行**，所以可以用迴圈生成 `newChat`，
 清單會自動反映其他 addon 帶進來的內容。
+
+### ⚠️ 原版 Chat 對話不綁 ESC
+
+`engine.dialogs.Chat` 原版只在 `__TEXTINPUT` 裡把 `a/b/c...` 對應到選項
+（`E/dialogs/Chat.lua:46-52`），產生清單時也只建立這些字母快捷鍵
+（`E/dialogs/Chat.lua:159-189`）。它沒有像多數 dialog 一樣 `addBinds{ EXIT = ... }`。
+若 addon 需要 ESC 直接離開某個自訂對話，要 superload `engine/dialogs/Chat.lua`，
+並用 `chat.name` 限定自己的 `can_talk` 名稱，避免改變全遊戲其他 NPC 對話。
 
 ### ⚠️ 對話框會被擠出畫面底部
 

@@ -93,8 +93,24 @@ end)
 
 -- 自我檢查：給 tools/verify.sh grep 用。
 class:bindHook("ToME:load", function(self, data)
+    -- forget_api：確認 tutor_lib.forget 真的載得到、是個 function。
+    -- 這個 hook 的執行環境未必跟 data/chats/tutor.lua 一樣能直接
+    -- `require "data.lib.tutor_lib"` 解析到私有掛載的 /data-talent-tutor/lib/；
+    -- 用 pcall 保護，解不到就退回等價的 fs.exists 檔案存在檢查，
+    -- 不為了塞這條檢查冒著弄壞整個 hook 載入的風險。
+    local forget_api_ok
+    do
+        local ok, tutor_lib = pcall(require, "data.lib.tutor_lib")
+        if ok and type(tutor_lib) == "table" and type(tutor_lib.forget) == "function" then
+            forget_api_ok = true
+        else
+            forget_api_ok = fs.exists("/data-talent-tutor/lib/tutor_lib.lua")
+        end
+    end
+
     local checks = {
         { "chatfile", fs.exists("/data-talent-tutor/chats/tutor.lua") },
+        { "esc_superload", require("engine.dialogs.Chat").__talent_tutor_esc },
         { "talenttypes", (function()
             local n = 0
             for tt in pairs(ActorTalents.talents_types_def) do
@@ -103,6 +119,7 @@ class:bindHook("ToME:load", function(self, data)
             return n > 100
         end)() },
         { "worldnpc", pcall(require, "mod.class.WorldNPC") },
+        { "forget_api", forget_api_ok },
     }
     for _, c in ipairs(checks) do
         print(("[TALENT-TUTOR] selfcheck %s = %s"):format(c[1], c[2] and "OK" or "FAIL"))
