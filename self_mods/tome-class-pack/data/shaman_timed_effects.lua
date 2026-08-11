@@ -1,0 +1,17 @@
+-- 薩滿（Shaman）的 timed effect 定義。
+--
+-- ⚠️ 這個檔案目前是空的，而且**刻意**是空的。
+--
+-- 天賦檔由 DeepSeek 依 wf/workflows/specs/class-pack/shaman/ 的規格產出
+-- （工作流見 wf/workflows/class-and-talents/04-deepseek.md）。注入 prompt 明講：
+-- 天賦檔**不准自己定義 EFF_**，只能 self:setEffect(self.EFF_CP_SH_XXX, ...)，
+-- 並在檔尾用註解列出它用到哪些 EFF_CP_SH_* 以及各自需要哪些欄位。
+--
+-- 所以正確的工序是「先拿到天賦檔 → 讀它宣告的清單 → 回來這裡補定義」，
+-- 而不是我現在憑設計文件猜參數名——猜錯就是兩邊對不上，而且是靜默失敗
+-- （setEffect 一個不存在的 EFF_ 會拿到 nil 索引）。
+--
+-- 檔案先存在、先掛進 hooks/load.lua，是為了讓載入路徑一次到位，
+-- 之後補內容不必再動 hook。
+--
+-- 寫法照 data/class_pack_timed_effects.lua，前綴一律 CP_SH_。

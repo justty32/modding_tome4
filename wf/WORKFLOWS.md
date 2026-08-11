@@ -11,6 +11,7 @@
 | 觸發（你說…）| 工作流 | 入口檔（先讀這個）|
 |--------------|--------|-------------------|
 | 「做 / 改一個 ToME4 addon（職業、技能、物品、UI）」 | **addon-dev** | [workflows/addon-dev/README.md](workflows/addon-dev/README.md) |
+| 「做一個**新職業** / 加一棵**新技能樹**」 | **class-and-talents** | [workflows/class-and-talents/README.md](workflows/class-and-talents/README.md) |
 | 「我想開發 / 修改某個功能」「**修 bug**」 | **feature-dev** | [workflows/feature-dev/README.md](workflows/feature-dev/README.md) |
 | 「重構 / 拆檔 / 整理結構」 | refactor | [workflows/refactor/README.md](workflows/refactor/README.md) |
 | 「跑測試 / 驗證」 | **testing** | [workflows/testing.md](workflows/testing.md) |
@@ -43,6 +44,7 @@
 **實際 addon 開發的一條龍鐵律在 [AGENTS.md](../AGENTS.md)，工具用法在 [tools/README.md](../tools/README.md)。**
 
 規劃管線：`idea → roadmap → spec → plan → addon-dev / feature-dev`
+職業管線：`spec（要不要做）→ class-and-talents（長什麼樣、誰寫、誰審）→ addon-dev（驗收）`
 外部材料管線：`analysis / research → create 或 patch 或 roadmap/spec`
 
 **都不符 → 看 [INDEX.md](INDEX.md)**（repo 頂層結構地圖）。

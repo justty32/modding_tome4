@@ -69,6 +69,46 @@ addon 自己 `data/` 底下的東西**只能用絕對 VFS 路徑**取：
 `futhark-freyr.lua` 拆成 `futhark-freyr/init.lua` 之後，`load.lua` 還指著已不存在的單檔，
 結果同上：hook 炸在半路。**重構天賦檔時務必回頭改 hook。**
 
+### ⚠️ 原版天賦檔裡的 global helper（`setupSummon` 等）**addon 呼叫不到**
+
+`E/interface/ActorTalents.lua:31-45` 的 `loadDefinition` **每次呼叫都建一個新的 env**：
+
+```lua
+env = env or setmetatable({ DamageType=..., newTalent=..., newTalentType=...,
+    load = function(f) self:loadDefinition(f, env) end   -- ← 注意這行
+}, {__index = getfenv(2)})
+```
+
+關鍵在那個 `load`：它把**同一個 `env`** 傳下去，所以原版
+`M/data/talents.lua:304` 的 `load("/data/talents/gifts/gifts.lua")` 與其後所有
+`load()` 進來的檔案**共用一個 env**。`gifts.lua:121` 的
+`function setupSummon(...)`（沒有 `local`）因此落在**那個 env 表**裡，
+**不是 `_G`**（Lua 5.1 的 global 寫入是寫進當前 fenv）。
+
+addon 走的是 `ActorTalents:loadDefinition("/data-<addon>/…")`——**另一個新 env**，
+`__index` 只鏈到 `hooks/load.lua` 的環境再到 `_G`。所以：
+
+| 呼叫 | 結果 |
+|---|---|
+| `setupSummon(self, m, x, y)` | `attempt to call a nil value` |
+| `checkMaxSummon(self, silent)` | 同上 |
+| `gifts_req1` 之類的 `require` 常數 | 同樣是 nil |
+| `require "engine.DamageType"` | **可以**，那是真正的模組 |
+
+`lint.sh` 抓不到（語法合法），`verify.sh` 也抓不到（載入期不執行 `action`）——
+**只有實際施放那個天賦才會炸**。
+
+三個解法，實證過的兩個：
+
+1. **自己複製一份到 addon 的 env**——實裝過的第三方 addon `verdant` 就這樣做
+   （`R/verdant/data/talents/talents.lua:32` 重新定義 `setupSummon`、
+   `R/verdant/data/talents/gifts/alter-gifts.lua:184` 重新定義 `checkMaxSummon`）。
+2. **掛成 Actor 的 method**（superload），天賦檔一律 `self:xxx()`。
+   `self_mods/tome-class-pack/superload/mod/class/Actor.lua` 的
+   `shamanSetupSummon` / `shamanCheckMaxSummon` 是這個做法。跨檔案共用時比 1 乾淨。
+3. 理論上可以自己傳 env 給 `loadDefinition` 第二參數，但拿不到原版那個 env 的 handle，
+   **未實證**。
+
 ### ⚠️ `ActorTalents` / `Birther` 這些**不是全域**
 
 在 `M/mod/load.lua:60-70`，它們是 `local`。hook 函式的閉包看不到，
@@ -141,5 +181,9 @@ return false
 7. **`require("data.…")` 取自己 addon 的檔一定失敗**——私有掛載點不在 `package.path`（見 §0）。
    用 `dofile("/data-<addon>/…")` 或 `load(...)`。`lint.sh` 抓不到，只有 `verify.sh` 抓得到。
 8. **天賦檔拆成目錄後忘了改 `hooks/load.lua` 的路徑** → hook 炸在半路，整個職業消失（見 §0）。
+9. **原版天賦檔裡的 global helper（`setupSummon` / `checkMaxSummon` / `gifts_req1`）
+   addon 呼叫不到**——`loadDefinition` 每次建新 env（`E/interface/ActorTalents.lua:31-45`），
+   那些 global 落在原版共用的那個 env 裡，不在 `_G`（見 §0）。
+   **lint 與 verify 都抓不到，只有實際施放天賦才會炸。**
 
 > 以上第 1–5 條全部由 `tools/lua/check_init.lua` 自動擋下。
