@@ -72,36 +72,9 @@
 | `headless-testing.md` | Xvfb 啟動、為何跳不過 boot 主選單、預裝 addon 地雷、addon 自報格式 |
 | `playtesting.md` | 為何 verify 綠燈不等於做完、建角座標速查、TEMP-DEBUG 手法、陷阱 |
 
-## Addon（`self_mods/tome-talent-tutor/`）
+## Addon（`self_mods/`）
 
-| 檔案 | 職責 |
-|------|------|
-| `hooks/load.lua` | `Game:changeLevel` → 在大地圖德斯城旁放置 NPC（避開 `change_zone` 入口格）；結尾印 selfcheck |
-| `data/chats/tutor.lua` | 對話。每次開啟重新執行 → 技能樹清單動態產生。**結尾必須 `return "welcome"`** |
-
-## Addon（`self_mods/tome-witch/`）
-
-| 檔案 | 職責 |
-|------|------|
-| `hooks/load.lua` | `ToME:load` 手動 `loadDefinition`：天賦 → 職業（有依賴順序）；結尾印 selfcheck 供 `verify.sh` 判定 |
-| `data/talents/spell/herbalism.lua` | 招牌樹「草藥」四技：藥草知識（被動）/ 女巫魔藥（毒彈）/ 生命藥露（回血+regen）/ 草藥大師（強化） |
-| `data/birth/classes/witch.lua` | **全新 class 範本**：`type="class"` + `type="subclass"` + 三個世界的 class 白名單 allow（`worlds.lua:36-38` 是 `__ALL__="disallow"`） |
-| `data/locales/zh_hant.lua` | 職業顯示名「女巫」（`data/` 底下唯一自動載入的檔） |
-
-## Addon（`self_mods/tome-runewright/`）
-
-| 檔案 | 職責 |
-|------|------|
-| `init.lua` | 旗標與版本。`weight` 不可省 |
-| `hooks/load.lua` | **一切的入口**。`ToME:load` 裡手動 `loadDefinition` 所有定義，順序有依賴。結尾印 selfcheck 供 `verify.sh` 判定 |
-| `data/lib/resonance.lua` | 共鳴判定，**純函數**。之後的 UI 面板靠 `M.predict()` 做預測提示——不要把它變成 actor 方法 |
-| `data/resources.lua` | `defineResource("Rune Charge", "runecharge", ...)` |
-| `data/talents/misc/pool.lua` | `T_RUNE_CHARGE_POOL`。沒學會它，`getRunecharge()` 恆回 0 |
-| `data/talents/spells/*.lua` | 三個技能樹（runecraft / runic-mastery / inscription-lore） |
-| `data/timed_effects.lua` | `newEffect`，被 runecraft 引用 |
-| `data/birth/classes/mage.lua` | `newBirthDescriptor` + 加進 Mage 子職業白名單 |
-| `superload/mod/class/Actor.lua` | 包住 `postUseTalent`，攔截銘文使用累積充能 |
-| `data/locales/zh_hant.lua` | **`data/` 底下唯一會自動載入的檔** |
+各 addon 的入口、資料流與高風險接縫已拆到 [ADDONS.md](ADDONS.md)，避免本入口超過 8k。
 
 ## 唯讀外部素材（不准寫）
 
