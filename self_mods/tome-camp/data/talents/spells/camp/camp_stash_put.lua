@@ -12,7 +12,11 @@ newTalent{
     on_pre_use = function(self, t) return game.zone and game.zone.short_name == CAMP_ZONE and self.camp_has_stash end,
     doDeposit = function(self, o, item)
         self.camp_stash = self.camp_stash or {}
-        self:removeObject(self:getInven(self.INVEN_INVEN), item, true)
+        local removed = self:removeObject(self:getInven(self.INVEN_INVEN), item, true)
+        if not removed then
+            game.logPlayer(self, "#LIGHT_RED#這件物品目前無法存入儲物箱。")
+            return nil
+        end
         self.camp_stash[#self.camp_stash + 1] = o
         game.logPlayer(self, "#LIGHT_GREEN#你把 %s 收進了儲物箱。", o:getName{ do_colour = true })
     end,

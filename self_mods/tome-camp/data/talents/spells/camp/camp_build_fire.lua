@@ -12,7 +12,11 @@ newTalent{
         local cost = t.getCost(self, t)
         if (self.money or 0) < cost then game.logPlayer(self, "#LIGHT_RED#金幣不足（需要 %d）。", cost) return end
         local g = game.zone:makeEntityByName(game.level, "grid", "CAMP_FIRE")
-        if g then game.zone:addEntity(game.level, g, "grid", self.x, self.y) end
+        if not g then
+            game.logPlayer(self, "#LIGHT_RED#營火建造失敗：找不到營火地形。")
+            return
+        end
+        game.zone:addEntity(game.level, g, "grid", self.x, self.y)
         self:incMoney(-cost)
         for _, a in ipairs(game.party.m_list or {}) do
             if a and not a.dead then

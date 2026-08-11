@@ -10,7 +10,8 @@ function M.gatherSlots(actor)
 			local t = actor:getTalentFromId(actor["T_" .. sname])
 			if t then
 				slots[#slots + 1] = { slot = i, id = t.short_name, name = t.name,
-					kind = (t.type and t.type[1] or ""):gsub("^inscriptions/", ""), }
+					kind = (t.type and t.type[1] or ""):gsub("^inscriptions/", ""),
+					cooldown = tonumber(actor.talents_cd and actor.talents_cd[t.id]) or 0, }
 			end
 		else
 			slots[#slots + 1] = { slot = i, empty = true }

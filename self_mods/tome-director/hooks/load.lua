@@ -56,5 +56,6 @@ end)
 -- 導演本身不會被序列化（它刻意只活在 _G 裡），沒有這一段的話那些 NPC 會永遠變木頭。
 class:bindHook("Game:changeLevel", function(self, data)
 	local D = rawget(_G, "__tome_director")
+	if D and D.cur and not D.cur.ended and D.abort then D:abort("change level") end
 	if D and D.restoreAll then D.restoreAll() end
 end)

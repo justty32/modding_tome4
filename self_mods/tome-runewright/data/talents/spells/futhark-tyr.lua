@@ -92,6 +92,9 @@ newTalent {
     -- 因此不寫在 passives（那只在學習時算一次），
     -- 而由 superload/mod/class/Actor.lua 的 runewrightSyncResonances() 在共鳴變動時重算。
     getPowerPerResonance = function(self, t) return 3 + self:getTalentLevel(t) * 2 end,
+    -- 共鳴集合不必改變，Mannaz 自身的等級就會改變加成；學退點後立即同步。
+    on_learn = function(self, t) self:runewrightSyncResonances() end,
+    on_unlearn = function(self, t) self:runewrightSyncResonances() end,
     info = function(self, t)
         local active = self:runewrightResonances()
         return ("一個人是諸多關係的總和。\n\n每個啟動中的共鳴，賦予你 +%d 點法術強度。\n\n#LIGHT_GREEN#目前啟動中的共鳴：%d 個（法術強度 +%d）#LAST#\n\n#GREY#需要學會「共鳴之心」才會有共鳴。#LAST#"):

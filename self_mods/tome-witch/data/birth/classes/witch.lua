@@ -42,8 +42,8 @@ newBirthDescriptor {
     name = "Witch",
     desc = {
         "女巫是草藥與魔藥的調配者。",
-        "她的招牌技能樹「草藥」涵蓋毒藥、藥露與藥草知識——",
-        "先以藥草知識強化體魄，再以女巫魔藥削弱敵人，最後用生命藥露維繫自己。",
+        "她以「草藥」維繫體魄，以「魔藥調製」投擲毒藥與藥露，",
+        "並從「詛咒森林」召來荊棘、陰影與古老怨念。",
         "最重要的屬性是：魔法與靈巧。",
         "#GOLD#屬性修正：",
         "#LIGHT_BLUE# * +0 力量、+0 敏捷、+0 體質",
@@ -57,11 +57,15 @@ newBirthDescriptor {
     talents_types = {
         -- 招牌樹：草藥。起手就開、高熟練度。
         ["spell/herbalism"] = { true, 1.3 },
+        ["spell/witch-brews"] = { true, 1.2 },
+        ["spell/cursed-grove"] = { true, 1.2 },
     },
     talents = {
         [ActorTalents.T_MANA_POOL]       = 1, -- 法力池；沒有它法力恆為 0
         [ActorTalents.T_WITCH_HERB_LORE] = 1, -- 藥草知識：起手就有的被動
         [ActorTalents.T_WITCH_BREW]      = 1, -- 女巫魔藥：起手就能放的主動技
+        [ActorTalents.T_WITCH_CAUSTIC_FLASK] = 1,
+        [ActorTalents.T_WITCH_BRIAR_HEX] = 1,
     },
     copy = {
         max_life = 90,

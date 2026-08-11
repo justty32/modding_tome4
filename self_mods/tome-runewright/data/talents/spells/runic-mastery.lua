@@ -42,6 +42,11 @@ newTalent {
     callbackOnActBase = function(self, t)
         self:runewrightSyncResonances()
     end,
+    -- unlearnTalent 會先扣點再呼叫 on_unlearn（ActorTalents.lua:661-675）。
+    -- 立刻重算，否則最後一點退掉後 callback 不再執行，舊共鳴加成會殘留。
+    on_unlearn = function(self, t)
+        self:runewrightSyncResonances()
+    end,
     info = function(self, t)
         local lib = self:runewrightResonanceLib()
         local lines = { "你能感知銘文之間的共鳴。當身上的銘文符合特定組合時，自動獲得額外效果。\n" }

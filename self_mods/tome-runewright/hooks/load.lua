@@ -40,55 +40,10 @@ class:bindHook("ToME:load", function(self, data)
     -- 6) 職業。必須最後——它的 talents 表要參照上面已定義的天賦 id。
     Birther:loadDefinition("/data-runewright/birth/classes/mage.lua")
 
-    -- 7) 自我檢查：把可驗證的證據印到 stdout。
-    -- 無頭測試（tools/verify.sh）靠 grep 這些行來判定 addon 真的生效，
-    -- 而不是靠判讀畫面。任一項失敗就印 FAIL，讓 verify 抓得到。
-    -- 六棵技能樹的每一棵，都抽一個天賦驗證它真的註冊進去了
-    local tree_probe = {
-        ActorTalents.T_RW_ENGRAVE_RUNE,   -- spell/runecraft
-        ActorTalents.T_RW_RUNIC_MASTERY,  -- spell/runic-mastery
-        ActorTalents.T_RW_INSCRIPTION_LORE, -- spell/inscription-lore
-        ActorTalents.T_RW_FEHU,           -- spell/futhark-freyr
-        ActorTalents.T_RW_HAGALAZ,        -- spell/futhark-heimdall
-        ActorTalents.T_RW_OTHALA,         -- spell/futhark-tyr
-    }
-    local trees_ok = true
-    for _, tid in ipairs(tree_probe) do
-        if not (tid and ActorTalents.talents_def[tid]) then trees_ok = false end
-    end
-
-    -- 共鳴：四個定義，且每個都要有宣告式的 effects（沒有 effects 的共鳴不會有任何作用）
-    local res = _G.__runewright_resonance
-    local resonance_ok = type(res) == "table" and #res.defs == 4
-    if resonance_ok then
-        for _, d in ipairs(res.defs) do
-            if type(d.effects) ~= "table" or next(d.effects) == nil then resonance_ok = false end
-        end
-    end
-
-    -- 符文盤：檔案在（overload 掛載成功）、require 得到、天賦註冊了、純函數層有 diff。
-    -- pcall require 是因為 overload 沒掛上時 require 會直接拋錯，那樣 verify 只會看到
-    -- 一個 Lua Error 而不知道是哪裡的問題。
-    local board_ok = pcall(require, "mod.dialogs.RunewrightRuneBoard")
-        and ActorTalents.talents_def[ActorTalents.T_RW_RUNEBOARD] ~= nil
-        and type(_G.__runewright_resonance.diff) == "function"
-        and type(_G.__runewright_resonance.withReplacement) == "function"
-
-    local checks = {
-        { "resource",  ActorResource.resources_def.runecharge ~= nil },
-        { "pool",      ActorTalents.talents_def[ActorTalents.T_RUNE_CHARGE_POOL] ~= nil },
-        { "runeboard", board_ok },
-        { "trees",     trees_ok },
-        { "effects",   ActorTemporaryEffects.tempeffect_def.EFF_RW_INHERITANCE ~= nil },
-        { "resonance", resonance_ok },
-        { "subclass",  Birther:getBirthDescriptor("subclass", "Runewright") ~= nil },
-        { "allowed",   Birther:getBirthDescriptor("class", "Mage")
-            .descriptor_choices.subclass.Runewright == "allow" },
-    }
-    for _, c in ipairs(checks) do
-        print(("[RUNEWRIGHT] selfcheck %s = %s"):format(c[1], c[2] and "OK" or "FAIL"))
-    end
-    print("[RUNEWRIGHT] hook complete")
+    -- 7) 自我檢查。獨立檔逐一核對六樹全部 19 個天賦，避免含 nil 的陣列讓
+    -- ipairs 提早停止而假綠；也實際跑一組「泉湧共鳴」純函數案例。
+    dofile("/data-runewright/lib/selfcheck.lua").run(
+        ActorTalents, ActorTemporaryEffects, ActorResource, Birther)
 end)
 
 --- 符文盤的備援入口：Escape 選單。

@@ -25,18 +25,22 @@ newTalent {
         if not x or not y then return nil end
         -- stone_spikes 是**命中特效**，原版一律配 project()（eldritch-stone.lua:72）。
         -- 飛行過程交給 target 的 display（bolt_earth + earthtrail）。
-        self:projectile(tg, x, y, DamageType.PHYSICAL, self:spellCrit(t.getDamage(self, t)),
-            { type = "stone_spikes" })
-        game:playSoundNear(self, "talents/earth")
-        local target = game.level.map(x, y, game.level.map.ACTOR)
-        if target then
-            if target:canBe("stun") then
-                target:setEffect(target.EFF_STUNNED, t.getDuration(self, t),
-                    { apply_power = self:combatSpellpower(), apply_save = "combatSpellResist" })
-            else
-                game.logSeen(target, "%s 抵抗了暈眩！", target:getName():capitalize())
+        local dam = self:spellCrit(t.getDamage(self, t))
+        local dur, power = t.getDuration(self, t), self:combatSpellpower()
+        -- 傷害與暈眩都在彈體實際停止格結算，不能先對游標格上狀態。
+        self:projectile(tg, x, y, function(px, py, _, src)
+            local target = game.level.map(px, py, Map.ACTOR)
+            src:project({ type = "hit" }, px, py, DamageType.PHYSICAL, dam)
+            if target and not target.dead then
+                if target:canBe("stun") then
+                    target:setEffect(target.EFF_STUNNED, dur,
+                        { apply_power = power, apply_save = "combatSpellResist" })
+                else
+                    game.logSeen(target, "%s 抵抗了暈眩！", target:getName():capitalize())
+                end
             end
-        end
+        end, nil, { type = "stone_spikes" })
+        game:playSoundNear(self, "talents/earth")
         self:incRunecharge(1)
         return true
     end,

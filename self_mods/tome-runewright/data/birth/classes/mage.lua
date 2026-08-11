@@ -40,7 +40,7 @@ newBirthDescriptor {
         [ActorTalents.T_RUNE_CHARGE_POOL]  = 1, -- 沒有它，getRunecharge() 恆回 0
         [ActorTalents.T_RW_ENGRAVE_RUNE]   = 1,
         [ActorTalents.T_RW_RUNIC_MASTERY]  = 1,
-        -- 起手就給「共鳴之心」：起始銘文是護盾符文 + 治療輸能，正好觸發壁壘共鳴。
+        -- 起手就給「共鳴之心」：原版起始銘文含法力風暴符文 + 回覆紋身，會觸發泉湧共鳴。
         -- 共鳴是這個職業的招牌機制，不該讓玩家等到升級才第一次看到它運作。
         [ActorTalents.T_RW_RESONANT_MIND]  = 1,
         -- 符文盤是純 UI，不花技能點，直接給。玩家看不到共鳴在做什麼的話，這個職業就沒了。

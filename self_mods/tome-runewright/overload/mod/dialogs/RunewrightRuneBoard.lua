@@ -22,9 +22,10 @@ function _M:gather()
 	self.slots, self.current, self.candidates, self.active = Data.gather(self.actor, self.lib)
 	self.list = {}
 	for _, s in ipairs(self.slots) do
+		local cooldown = not s.empty and s.cooldown > 0 and ("（冷卻 %d）"):format(s.cooldown) or ""
 		self.list[#self.list + 1] = { row = "slot", slot = s,
 			where = ("槽 %d"):format(s.slot),
-			nametxt = s.empty and "（空）" or s.name,
+			nametxt = s.empty and "（空）" or s.name .. cooldown,
 			hint = s.empty and "-" or self:slotHint(s), }
 	end
 	for _, c in ipairs(self.candidates) do
@@ -106,7 +107,9 @@ local function names(defs)
 end
 
 function _M:statusText()
-	local out = {}
+	local charge = self.actor.getRunecharge and self.actor:getRunecharge() or 0
+	local maximum = self.actor.getMaxRunecharge and self.actor:getMaxRunecharge() or 0
+	local out = { ("#GOLD#符文充能：%d / %d#LAST#"):format(charge, maximum) }
 	if not self.actor:knowTalent(self.actor.T_RW_RESONANT_MIND) then
 		out[#out + 1] = "#LIGHT_RED#尚未學會「共鳴之心」——下面的共鳴都不會實際生效。#LAST#"
 	end
@@ -127,7 +130,9 @@ function _M:select(item)
 			local without = {}
 			for _, v in ipairs(self.current) do if v.id ~= s.id then without[#without + 1] = v end end
 			local _, lost = self.lib.diff(self.current, without)
-			txt = ("#GOLD#%s#LAST#\n#GREY#%s / %s#LAST#\n\n"):format(s.name, ("槽 %d"):format(s.slot), s.kind)
+			local cd = s.cooldown > 0 and (" / 冷卻剩餘 %d 回合"):format(s.cooldown) or " / 可使用"
+			txt = ("#GOLD#%s#LAST#\n#GREY#%s / %s%s#LAST#\n\n"):format(
+				s.name, ("槽 %d"):format(s.slot), s.kind, cd)
 			txt = txt .. (#lost > 0 and ("#LIGHT_RED#拆掉它會失去：#LAST#%s"):format(names(lost)) or "#GREY#拆掉它不會影響任何共鳴。#LAST#")
 		end
 	elseif item.row == "cand" then

@@ -46,17 +46,16 @@ end
 --- ᛗ Mannaz（曼納茲・人之符）的加成隨「啟動中的共鳴數量」浮動，
 --- 所以不能寫在天賦的 passives（那只在學習時計算一次）。
 --- 每次共鳴集合變動時，撤掉舊的 temporary value 再上新的。
-function _M:runewrightApplyMannaz(active_count)
+function _M:runewrightApplyMannaz(active_count, bonus)
     if self.__rw_mannaz_tv then
         self:removeTemporaryValue("combat_spellpower", self.__rw_mannaz_tv)
         self.__rw_mannaz_tv = nil
     end
-    if not self:knowTalent(self.T_RW_MANNAZ) then return end
-    local t = self:getTalentFromId(self.T_RW_MANNAZ)
-    local bonus = active_count * t.getPowerPerResonance(self, t)
+    bonus = bonus or 0
     if bonus > 0 then
         self.__rw_mannaz_tv = self:addTemporaryValue("combat_spellpower", bonus)
     end
+    self.__rw_mannaz_bonus = bonus
 end
 
 --- 套用共鳴的宣告式效果。
@@ -92,7 +91,13 @@ function _M:runewrightSyncResonances()
     local changed = false
     for id in pairs(now) do if not prev[id] then changed = true end end
     for id in pairs(prev) do if not now[id] then changed = true end end
-    if not changed and self.__rw_resonance_tvs then return end
+    local mannaz_bonus = 0
+    if self:knowTalent(self.T_RW_MANNAZ) then
+        local t = self:getTalentFromId(self.T_RW_MANNAZ)
+        mannaz_bonus = #active * t.getPowerPerResonance(self, t)
+    end
+    -- Mannaz 的等級可能在共鳴集合不變時改變；把實際加成也納入早退條件。
+    if not changed and self.__rw_resonance_tvs and self.__rw_mannaz_bonus == mannaz_bonus then return end
 
     for _, d in ipairs(active) do
         if not prev[d.id] then
@@ -105,7 +110,7 @@ function _M:runewrightSyncResonances()
 
     self.__runewright_active_resonances = now
     self:runewrightApplyResonanceEffects(active)
-    self:runewrightApplyMannaz(#active)
+    self:runewrightApplyMannaz(#active, mannaz_bonus)
 end
 
 function _M:postUseTalent(ab, ret, silent)

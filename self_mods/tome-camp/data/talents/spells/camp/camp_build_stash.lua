@@ -16,7 +16,11 @@ newTalent{
         local cost = t.getCost(self, t)
         if (self.money or 0) < cost then game.logPlayer(self, "#LIGHT_RED#金幣不足（需要 %d）。", cost) return end
         local g = game.zone:makeEntityByName(game.level, "grid", "CAMP_STASH")
-        if g then game.zone:addEntity(game.level, g, "grid", self.x, self.y) end
+        if not g then
+            game.logPlayer(self, "#LIGHT_RED#儲物箱建造失敗：找不到儲物箱地形。")
+            return
+        end
+        game.zone:addEntity(game.level, g, "grid", self.x, self.y)
         self:incMoney(-cost)
         self.camp_has_stash = true
         game.logPlayer(self, "#LIGHT_GREEN#你在營地搭起了一個儲物箱。（花費 %d 金幣）", cost)

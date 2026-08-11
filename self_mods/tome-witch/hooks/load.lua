@@ -15,6 +15,8 @@ local Birther = require "engine.Birther"
 class:bindHook("ToME:load", function(self, data)
     -- 1) 技能樹。必須先於職業——birth 的 talents 表要參照已定義的天賦 id。
     ActorTalents:loadDefinition("/data-witch/talents/spell/herbalism.lua")
+    ActorTalents:loadDefinition("/data-witch/talents/spell/witch-brews.lua")
+    ActorTalents:loadDefinition("/data-witch/talents/spell/cursed-grove.lua")
 
     -- 2) 職業。這是**全新 class**（type="class"），不是掛進既有 class 的子職業；
     --    世界白名單（Maj'Eyal/Infinite/Arena 的 class 白名單）在 birth 檔內處理。
@@ -23,15 +25,26 @@ class:bindHook("ToME:load", function(self, data)
     -- 3) 自我檢查：把可驗證的證據印到 stdout。
     -- 無頭測試（tools/verify.sh）靠 grep 這些行來判定 addon 真的生效，
     -- 而不是靠判讀畫面。任一項失敗就印 FAIL，讓 verify 抓得到。
-    local witch_talents = {
-        ActorTalents.T_WITCH_HERB_LORE,
-        ActorTalents.T_WITCH_BREW,
-        ActorTalents.T_WITCH_LIFE_DRAUGHT,
-        ActorTalents.T_WITCH_MASTER_HERBALIST,
+    local expected = {
+        ["spell/herbalism"] = {
+            "T_WITCH_HERB_LORE", "T_WITCH_BREW", "T_WITCH_LIFE_DRAUGHT", "T_WITCH_MASTER_HERBALIST",
+        },
+        ["spell/witch-brews"] = {
+            "T_WITCH_CAUSTIC_FLASK", "T_WITCH_BEGUILING_FUMES", "T_WITCH_ANTIDOTE_DEW", "T_WITCH_MASTER_DISTILLER",
+        },
+        ["spell/cursed-grove"] = {
+            "T_WITCH_BRIAR_HEX", "T_WITCH_WITHERING_HEX", "T_WITCH_GROVE_WARD", "T_WITCH_FOREST_GRUDGE",
+        },
     }
-    local tree_ok = true
-    for _, tid in ipairs(witch_talents) do
-        if not (tid and ActorTalents.talents_def[tid]) then tree_ok = false end
+    local trees_ok, talents_ok = true, true
+    for type_name, constants in pairs(expected) do
+        local tree = ActorTalents.talents_types_def[type_name]
+        if not tree or #tree.talents ~= #constants then trees_ok = false end
+        for _, constant in ipairs(constants) do
+            local tid = ActorTalents[constant]
+            local talent = tid and ActorTalents.talents_def[tid]
+            if not talent or talent.type[1] ~= type_name then talents_ok = false end
+        end
     end
 
     local world_ok = true
@@ -41,7 +54,8 @@ class:bindHook("ToME:load", function(self, data)
     end
 
     local checks = {
-        { "tree",     tree_ok },
+        { "trees",    trees_ok },
+        { "talents",  talents_ok },
         { "class",    Birther:getBirthDescriptor("class", "Witch") ~= nil },
         { "subclass", Birther:getBirthDescriptor("subclass", "Witch") ~= nil },
         { "worlds",   world_ok },

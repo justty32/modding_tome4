@@ -7,3 +7,4 @@
 
 dofile("/data-director/scenes/demo.lua")
 dofile("/data-director/scenes/selftest.lua")
+dofile("/data-director/scenes/selftest-dialogs.lua")

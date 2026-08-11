@@ -8,9 +8,16 @@ newTalent{
     image = "talents/arcane_power.png",
     on_pre_use = function(self, t) return game.zone and game.zone.short_name == CAMP_ZONE and self.camp_has_stash end,
     doWithdraw = function(self, idx)
-        local o = table.remove(self.camp_stash or {}, idx)
+        local stash = self.camp_stash or {}
+        local o = stash[idx]
         if not o then return nil end
-        self:addObject(self:getInven(self.INVEN_INVEN), o)
+        -- 整件搬回背包，不讓 addObject 拆開堆疊後只成功放入一部分；
+        -- 否則下方 table.remove 會把仍留在 stash 的餘量一起遺失。
+        if not self:addObject(self:getInven(self.INVEN_INVEN), o, true) then
+            game.logPlayer(self, "#LIGHT_RED#背包已滿，無法取出這件物品。")
+            return nil
+        end
+        table.remove(stash, idx)
         game.logPlayer(self, "#LIGHT_GREEN#你從儲物箱取回了 %s。", o:getName{ do_colour = true })
         return o
     end,
