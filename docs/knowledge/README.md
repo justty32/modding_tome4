@@ -25,6 +25,7 @@
 |---|---|
 | [addon-loading.md](addon-loading.md) | 建 addon 骨架、`init.lua` 欄位、為什麼東西沒被載入 |
 | [class-and-talents.md](class-and-talents.md) | 做職業、技能、自訂資源、i18n、找不到 hook 時 |
+| [magecraft-state-machine.md](magecraft-state-machine.md) | 做 Od／組成術式／多回合詠唱；不用 superload 的移動、受擊、休息中斷掛點 |
 | [races-and-tiles.md](races-and-tiles.md) | **做新種族**；角色分層貼圖怎麼合成；**新增武器／裝備要不要畫圖**（多半不用） |
 | [visuals-and-sounds.md](visuals-and-sounds.md) | 加特效、音效、圖示（叫**現成**粒子）；**自製美術／音效資產放哪、引用字串怎麼寫**、職業圖示 |
 | [particles.md](particles.md) | 寫**新**粒子檔、發射幾何速查、劍氣／枝枒蔓延、自製紋理 |
