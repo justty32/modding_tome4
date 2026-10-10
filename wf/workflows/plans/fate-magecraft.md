@@ -192,8 +192,20 @@ AI 只讀 probe 與 log，不讀 screenshot。使用者之後在可玩的環境�
 | 詠唱會正確完成／中斷 | 六條 Task 7 場景 probe | timed effect 能註冊 |
 | 系統好玩 | 使用者實機回報 | verify、probe、截圖 |
 
-## 5. 當前阻塞面
+## 5. 2026-10-10 接續實作
 
-- 此 Windows 工作區目前只有 `vendor/README.md`，沒有引擎／模組 Lua 真相層。
-- 本機目前找不到 `lua` / `luajit`，所以不能執行 `tools/lint.sh`。
-- 上述兩項只阻塞 Task 1 起的引擎實作與驗證；規格、資料契約與實作計畫已可完成。
+本機 Manjaro 已具 vendor、LuaJIT、遊戲與 Xvfb；上次 Windows 的環境阻塞已解除。
+`501e7e5` 已提交初稿，本輪接續修正並補驗收，實際狀態見
+[SESSION-LOG](../../SESSION-LOG.md)，玩法與測試入口見
+[addon README](../../../self_mods/tome-magecraft/README.md)。
+
+相較初始任務清單的明確實作選擇：
+
+- 先註冊 pool talent 再 resource，library 在載入 data 前可用。
+- 採隱藏 pool 的 `callbackOnActBase`＋純值 pending，狀態效果負責顯示與驅散中止；
+  是基礎回合延遲，不封鎖原版其他技能。每次詠唱最多三回合。
+- 有效矩陣七組×三節；火／投影與地／投影未有獨立效果，先禁止。
+- 三欄獨立組合，確認才寫入；不是列出 27 個預製選項。
+- 開發期新角色與 Escape 選單可開通，正式區域門檻仍留到 v0.5。
+- 自動化用固定測試 actor／記憶體關卡、真正 Player 休息與 entity ZIP 存讀；
+  不以附近剛好有沒有敵人作為驗收條件。完整遊戲重啟不是 entity ZIP 測試的主張。

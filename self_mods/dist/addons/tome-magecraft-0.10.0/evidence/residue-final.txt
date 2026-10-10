@@ -1,0 +1,34 @@
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_RESIDUE] actual_talent_generates_damage = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_RESIDUE] captured_real_cast_hit_trace = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_RESIDUE] scheduled real offscreen walk / wait / return; normal display owns particle cleanup
+[PROBE.MAGECRAFT_RESIDUE] cast_hit_trace_native_alive_positive = PASS
+[PROBE.MAGECRAFT_RESIDUE] true_steps_leave_origin_fov_and_viewport = PASS
+[PROBE.MAGECRAFT_RESIDUE] outside_view_elapsed_ms=3160
+[PROBE.MAGECRAFT_RESIDUE] away_waited_three_real_seconds = PASS
+[PROBE.MAGECRAFT_RESIDUE] outside_view kind=cast native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] outside_view kind=trace native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] outside_view kind=hit native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] outside_view_native_expired = PASS
+[PROBE.MAGECRAFT_RESIDUE] outside_view_old_map_collection_empty = PASS
+[PROBE.MAGECRAFT_RESIDUE] walked_back_into_original_fov = PASS
+[PROBE.MAGECRAFT_RESIDUE] returned_to_origin kind=cast native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] returned_to_origin kind=trace native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] returned_to_origin kind=hit native_alive=false registered=false
+[PROBE.MAGECRAFT_RESIDUE] returned_to_origin_native_expired = PASS
+[PROBE.MAGECRAFT_RESIDUE] returned_to_origin_old_map_collection_empty = PASS
+[PROBE.MAGECRAFT_RESIDUE] buff_positive_live_actor_not_map = PASS
+[PROBE.MAGECRAFT_RESIDUE] attached_buff_follows_native_actor_position = PASS
+[PROBE.MAGECRAFT_RESIDUE] buff_expiry_reclaims_actor_handle = PASS
+[PROBE.MAGECRAFT_RESIDUE] chant_positive_live_owned_only = PASS
+[PROBE.MAGECRAFT_RESIDUE] true_move_interrupt_leaves_no_chant = PASS
+[PROBE.MAGECRAFT_RESIDUE] valid_fixed_ground_intentionally_stays_at_origin = PASS
+[PROBE.MAGECRAFT_RESIDUE] outside_fixed_ground_loses_actor_buff = PASS
+[PROBE.MAGECRAFT_RESIDUE] expired_ground_absent_without_manual_removal = PASS
+[PROBE.MAGECRAFT_RESIDUE] death_positive_live_ground = PASS
+[PROBE.MAGECRAFT_RESIDUE] true_actor_death_stops_ground = PASS
+[PROBE.MAGECRAFT_RESIDUE] death_original_map_has_no_field = PASS
+[PROBE.MAGECRAFT_RESIDUE] crosslevel_positive_live_field = PASS
+[PROBE.MAGECRAFT_RESIDUE] crosslevel_field_native_stopped = PASS
+[PROBE.MAGECRAFT_RESIDUE] crosslevel_original_map_has_no_field = PASS
+[PROBE.MAGECRAFT_RESIDUE] evidence moves=142 elapsed_ms=5310
+[PROBE.MAGECRAFT_RESIDUE] overall = PASS passed=24 failed=0

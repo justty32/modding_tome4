@@ -68,6 +68,7 @@ tools/playtest.sh stop                                        # 一定要收尾
 
 | addon | 內容 |
 |---|---|
+| [`tome-magecraft`](self_mods/tome-magecraft/README.md) | 組成魔術、研究與七職從者；[v0.10.0 成品](self_mods/dist/addons/tome-magecraft-0.10.0/SOURCE.md)與[實機展示](docs/html/magecraft-review/README.md) |
 | `tome-runewright` | 新職業**盧恩術士**：3 技能樹 + 自訂資源 + 共鳴系統 |
 | `tome-runeisles` | **符文諸島**：全新大世界地圖 + 城鎮 + 兩個地城 + 三階段主線 |
 | `tome-talent-tutor` | 大地圖 NPC，免費傳授全部約 300 棵技能樹 |

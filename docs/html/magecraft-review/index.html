@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Magecraft｜機制觀測室</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#player">跳至影片播放器</a>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Magecraft 機制觀測室首頁"><span class="brand-mark" aria-hidden="true">M</span> MAGECRAFT <span class="brand-divider">/</span> 機制觀測室</a>
+      <span class="version">ToME 1.7.6 <span aria-hidden="true">·</span> v0.10.0</span>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> ENGINE CAPTURE / 真引擎錄影</p>
+        <h1 id="page-title">魔術，不只在說明裡。</h1>
+        <p class="intro-copy">看術式落地、結界展開與施術中斷。四段實機錄影，直接檢視機制在遊戲裡的表現。</p>
+        <div class="facts" aria-label="內容概覽"><span>六種元素</span><span>六套系統</span><span>四階節數</span><span>七種從者職階</span></div>
+      </section>
+
+      <section class="observatory" aria-label="遊戲錄影展示">
+        <div class="screen-column">
+          <div class="screen-topline"><span><span class="signal" aria-hidden="true"></span> RECORDED IN ENGINE</span><span>無音軌</span></div>
+          <div class="video-frame">
+            <video id="player" controls playsinline preload="metadata" aria-label="戰鬥術式：真引擎錄影" aria-describedby="clip-description playback-note">
+              <source src="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/combat.mp4" type="video/mp4">
+              您的瀏覽器不支援影片播放，請使用下方「開啟原始影片」連結。
+            </video>
+          </div>
+          <div class="player-toolbar">
+            <label for="speed">播放速度 <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+            <button id="fullscreen" class="quiet-button" type="button">全螢幕 <span aria-hidden="true">↗</span></button>
+            <a id="source-link" href="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/combat.mp4" target="_blank" rel="noopener">開啟原始影片 <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="clip-caption" aria-live="polite" aria-atomic="true">
+            <p id="clip-kicker" class="eyebrow">01 / COMBAT</p>
+            <h2 id="clip-title">戰鬥術式</h2>
+            <p id="clip-description">觀察施術與命中後的戰鬥表現，把配方描述對照實際遊戲。</p>
+          </div>
+          <p id="player-status" class="player-status" role="status"></p>
+        </div>
+        <aside class="playlist" aria-labelledby="playlist-title">
+          <div class="playlist-heading"><h2 id="playlist-title">選擇觀測場景</h2><span>04 CLIPS</span></div>
+          <div class="clip-list" role="group" aria-label="切換錄影，切換後按播放開始">
+            <button class="clip-button" type="button" data-clip="combat" aria-pressed="true" aria-controls="player"><span class="clip-number">01</span><span class="clip-label"><strong>戰鬥術式</strong><span>施術、命中與戰場回饋</span></span><span class="clip-arrow" aria-hidden="true">↗</span></button>
+            <button class="clip-button" type="button" data-clip="fields" aria-pressed="false" aria-controls="player"><span class="clip-number">02</span><span class="clip-label"><strong>結界展開</strong><span>觀察結界與範圍表現</span></span><span class="clip-arrow" aria-hidden="true">↗</span></button>
+            <button class="clip-button" type="button" data-clip="warning" aria-pressed="false" aria-controls="player"><span class="clip-number">03</span><span class="clip-label"><strong>危險預警</strong><span>檢視戰鬥中的提示</span></span><span class="clip-arrow" aria-hidden="true">↗</span></button>
+            <button class="clip-button" type="button" data-clip="chant" aria-pressed="false" aria-controls="player"><span class="clip-number">04</span><span class="clip-label"><strong>詠唱與中斷</strong><span>看延遲施術的過程</span></span><span class="clip-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <div class="viewing-note" id="playback-note"><span class="note-label">觀看說明</span><p>切換場景後按播放。可調慢速度觀察細節，或全螢幕查看遊戲訊息。</p><p>錄影沒有音軌。展示場景使用補魔夾具，不能據此判定一般遊玩時的資源平衡。</p></div>
+        </aside>
+      </section>
+
+      <section class="stills" aria-labelledby="stills-title">
+        <div class="section-heading"><div><p class="eyebrow">STILL FRAMES</p><h2 id="stills-title">停下來，看細節。</h2></div><p>點擊截圖開啟原尺寸</p></div>
+        <div class="still-grid">
+          <a class="still-card" href="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/actors.png" target="_blank" rel="noopener"><img src="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/actors.png" alt="遊戲角色展示截圖；開啟原尺寸圖片" loading="lazy"><div><span>01 / ACTORS</span><h3>角色與從者 <span aria-hidden="true">↗</span></h3></div></a>
+          <a class="still-card" href="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/field.png" target="_blank" rel="noopener"><img src="../../../self_mods/dist/addons/tome-magecraft-0.10.0/review/field.png" alt="遊戲結界展示截圖；開啟原尺寸圖片" loading="lazy"><div><span>02 / FIELD</span><h3>結界現場 <span aria-hidden="true">↗</span></h3></div></a>
+        </div>
+      </section>
+      <section class="verification" aria-labelledby="verification-title"><span class="verification-symbol" aria-hidden="true">◇</span><div><h2 id="verification-title">看見表現，再判斷體驗。</h2><p>這裡展示真引擎錄影與截圖，並非概念動畫。畫面是否清楚、節奏是否合適與數值是否平衡，留給你判斷；這些片段也不代表完整流程、存檔相容性與全部機制已完成驗收。</p></div></section>
+    </main>
+    <footer><span>MAGECRAFT / MECHANICS REVIEW</span><span>本機展示 · 原生遊戲素材</span></footer>
+  </div>
+</body>
+</html>

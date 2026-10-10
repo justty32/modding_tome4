@@ -75,6 +75,7 @@
 ## Addon（`self_mods/`）
 
 各 addon 的入口、資料流與高風險接縫已拆到 [ADDONS.md](ADDONS.md)，避免本入口超過 8k。
+Magecraft 的施術／研究／召喚、狀態視聽 wrapper、載入自檢及殘留回歸入口見 [Magecraft 導航](ADDONS.md#tome-magecraft)。
 
 ## 唯讀外部素材（不准寫）
 

@@ -1,0 +1,36 @@
+Magecraft 0.9.0 final validation (2026-10-10)
+MAGECRAFT PURE PASS (613 assertions)
+lint: 43 Lua syntax PASS; init.lua 0 warnings
+[MAGECRAFT] selfcheck resource = OK
+[MAGECRAFT] selfcheck pool = OK
+[MAGECRAFT] selfcheck effects = OK
+[MAGECRAFT] selfcheck slots = OK
+[MAGECRAFT] selfcheck formula = OK
+[MAGECRAFT] selfcheck state = OK
+[MAGECRAFT] selfcheck dialogs = OK
+[MAGECRAFT] selfcheck research = OK
+[MAGECRAFT] selfcheck servants = OK
+[MAGECRAFT] selfcheck world = OK
+[MAGECRAFT] hook complete
+
+Source: /tmp/tome-magecraft-final/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_PREPARE] overall = PASS checks=2
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_UI] SUMMARY passed=33 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_REST] SUMMARY passed=14 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SELFTEST] overall = PASS checks=22
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SAVE] overall = PASS checks=11
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EDGES] overall = PASS checks=14
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_MECHANICS] overall = PASS passed=28 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_PROGRESSION] overall = PASS passed=30 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_KILLS] overall = PASS passed=14 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SERVICES] SUMMARY passed=99 failed=0
+
+Source: /tmp/tome-magecraft-world/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_WORLD] overall = PASS (43 checks)
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_CONTENT] overall = PASS count=31
+
+Source: /tmp/magecraft-contract-final.txt
+[PROBE.MAGECRAFT_CONTRACT_LOAD]	[PROBE.MAGECRAFT_CONTRACTS] overall = PASS checks=107
+
+Source: /tmp/magecraft-game-final.txt
+[PROBE.MAGECRAFT_GAME_LOAD]	[PROBE.MAGECRAFT_GAME_CHECK] overall = PASS checks=11

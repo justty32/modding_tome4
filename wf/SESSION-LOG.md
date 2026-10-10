@@ -8,6 +8,13 @@
 
 ## 最新進度
 
+- **2026-10-10 Magecraft v0.10：今天收尾，實玩回饋留待下次**
+  - 網頁展示視覺已接受；殘留專項回歸 24/24 PASS。音效與實玩手感待使用者確認，見 [WAIT_USER](WAIT_USER.md)。
+  - 源碼、版本化成品、展示與歷史／末輪驗證：[SOURCE](../self_mods/dist/addons/tome-magecraft-0.10.0/SOURCE.md)、[完整計畫](workflows/plans/magecraft-complete.md)。
+  - 收尾抽出效果視聽 wrapper／載入自檢，維持行為；現 50 Lua，套件及正式部署逐檔一致。
+  - 使用者已授權全部 commit／push；提交結果以 git log 與 origin/main 為準。
+  - 審閱頁可用 `python3 docs/html/magecraft-review/serve.py` 重開；未開真桌面遊戲。
+
 > 2026-08-01 完成並已移除的項目：重整、工具拆檔、女巫職業、agent 驅動工作流、
 > visuals-and-sounds 拆檔、witchwood 實機驗證、runewright 特效稽核。見 git log。
 > **這裡只留還沒完成的。**
@@ -24,23 +31,6 @@
     實作**暫不動工**，§6／§8 的細節問題留著但不急。
   - 使用者實機判定目前效果很差，Falna v0.5 與其餘內容全部暫停；不再列為下一步或待答項。
 
-- **2026-08-11 型月魔術體系進到可動工計畫：[fate-magecraft](workflows/plans/fate-magecraft.md)**
-  - 使用者構想：FGO 世界觀的魔術體系，**全新、與 ToME 天賦體系不同**，位置**在歐拉麗隔壁**
-    （Eyal 大地圖 (28,18)，待複驗）。
-  - 本次對話已拍板兩題：**玩法主軸＝兩層都要**（自己是魔術師＋能召喚英靈）、
-    **取得途徑＝區域門檻，任何角色可學**（不做專屬職業）。
-  - 「不同」的五條具體差異：組成式術式（不花天賦點）／多回合詠唱可被打斷／
-    魔力戰鬥中不回／全域回路過熱取代逐技能冷卻／刻印槽有限可重組。
-  - 技術核心是 **8 個泛用「刻印槽」天賦 + 行為存在 actor 資料裡**——繞開
-    「天賦定義是全域靜態、不能執行期生成」（`E/interface/ActorTalents.lua:26,91`）。
-  - **本輪修正**：回路 quantity / quality 是先天不變，後天成長另立 `control`；
-    144 個理論組合須走 valid matrix，不以換色傷害硬湊。
-  - §11 的 7 項複驗已改為版本 gate：v0.1 只等 resource、v0.2 等 hotkey、v0.3 等詠唱回呼／自傷，
-    世界座標與從者 `max_od` 不再誤卡核心垂直切片。
-  - **工序已依 2026-08-11 使用者新優先序調整**：先做獨立 `tome-magecraft` v0.1–v0.3，
-    不先抽共用框架；等它與 Falna 都各有跑通案例後才抽象化。
-  - 已新增逐檔、逐 probe 的 [實作計畫](workflows/plans/fate-magecraft.md)。目前 Windows 工作區
-    缺 `vendor` 與 luajit，所以下一步是下載完成後先跑 Task 1 的 v0.1 gate。
 
 - **2026-08-01 `tome-director` v0.2：依實機回報大改，但還沒有任何劇情用它**
   - 讓 NPC 照腳本表演的可重用框架。38 項自我驗證通過、verify 8/8、已 deploy。

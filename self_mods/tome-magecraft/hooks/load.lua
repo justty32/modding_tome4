@@ -3,22 +3,17 @@ local ActorTalents = require "engine.interface.ActorTalents"
 local ActorTemporaryEffects = require "engine.interface.ActorTemporaryEffects"
 local ActorResource = require "engine.interface.ActorResource"
 
-local function grant(actor)
+local function migrate(actor)
 	local lib = _G.__magecraft
 	if not (actor and lib) then return end
+	lib.progression.ensure(actor)
+	if not actor.magecraft.opened then return end
 	local state = lib.state.open(actor)
 	for slot = 1, state.slot_capacity do
 		local tid = ActorTalents["T_MAGECRAFT_SIGIL_" .. slot]
 		if tid and not actor:knowTalent(tid) then actor:learnTalent(tid, true, nil, { no_unlearn = true }) end
 	end
-	local defaults = {
-		{ element = "fire", system = "interference", verses = 1 },
-		{ element = "water", system = "reinforcement", verses = 2 },
-		{ element = "earth", system = "interference", verses = 3 },
-	}
-	for slot = 1, state.slot_capacity do
-		if not state.sigils[slot] then lib.state.setSigil(actor, slot, defaults[slot]) end
-	end
+	lib.summoning.rebind(actor)
 end
 
 class:bindHook("ToME:load", function()
@@ -27,48 +22,39 @@ class:bindHook("ToME:load", function()
 		formula = dofile("/data-magecraft/lib/formula.lua"),
 		state = dofile("/data-magecraft/lib/state.lua"),
 	}
+	_G.__magecraft.visuals = dofile("/data-magecraft/lib/visuals.lua")
 	_G.__magecraft.caster = dofile("/data-magecraft/lib/caster.lua")
+	_G.__magecraft.progression = dofile("/data-magecraft/lib/progression.lua")
+	_G.__magecraft.summoning = dofile("/data-magecraft/lib/summoning.lua")
+	_G.__magecraft.resolver = dofile("/data-magecraft/lib/resolver.lua")
 
 	ActorTalents:loadDefinition("/data-magecraft/talents/pool.lua")
 	dofile("/data-magecraft/resources.lua")
 	ActorTemporaryEffects:loadDefinition("/data-magecraft/timed_effects.lua")
 	ActorTalents:loadDefinition("/data-magecraft/talents/magecraft.lua")
+	ActorTalents:loadDefinition("/data-magecraft/talents/servants.lua")
+	ActorTalents:loadDefinition("/data-magecraft/talents/enemies.lua")
+	require("mod.class.Store"):loadStores("/data-magecraft/stores/supplies.lua")
 
-	local lib = _G.__magecraft
-	local base = lib.formula.evaluate({ circuits = { quality = 3 } },
-		{ element = "fire", system = "interference", verses = 1 }, { heat = 0 })
-	local hot = lib.formula.evaluate({ circuits = { quality = 1 } },
-		{ element = "fire", system = "interference", verses = 1 }, { heat = 99 })
-	local mock = {}
-	lib.state.open(mock, { rng = function(low) return low end, affinity = "fire" })
-	local born_od, born_q = mock.od, mock.magecraft.circuits.quantity
-	mock.od = 7
-	lib.state.open(mock, { rng = function(low, high) return high end })
-	local state_ok = mock.od == 7 and mock.magecraft.circuits.quantity == born_q and born_od == born_q * 3
-	local slots_ok = true
-	for slot = 1, 8 do
-		local tid = ActorTalents["T_MAGECRAFT_SIGIL_" .. slot]
-		if not (tid and ActorTalents.talents_def[tid]) then slots_ok = false end
-	end
-	local dialog_ok = pcall(require, "mod.dialogs.MagecraftCircuitDialog")
-	local checks = {
-		{ "resource", ActorResource.resources_def.od ~= nil },
-		{ "pool", ActorTalents.T_MAGECRAFT_OD_POOL ~= nil },
-		{ "effects", ActorTemporaryEffects.tempeffect_def.EFF_MAGECRAFT_CHANTING ~= nil },
-		{ "slots", slots_ok },
-		{ "formula", base.valid and base.od_cost == 18 and base.power == 42 and base.heat_zone == "cold"
-			and hot.heat_zone == "severe" and hot.self_damage > 0 },
-		{ "state", state_ok },
-		{ "dialogs", dialog_ok },
-	}
-	for _, check in ipairs(checks) do
-		print(("[MAGECRAFT] selfcheck %s = %s"):format(check[1], check[2] and "OK" or "FAIL"))
-	end
+	dofile("/hooks/magecraft/parts/selfcheck.lua")(ActorTalents, ActorTemporaryEffects, ActorResource)
 	print("[MAGECRAFT] hook complete")
 end)
 
 class:bindHook("ToME:birthDone", function()
-	grant(game and game.player)
+	migrate(game and game.player)
+end)
+
+class:bindHook("Game:changeLevel", function()
+	local actor = game and game:getPlayer(true)
+	migrate(actor)
+	local lib = _G.__magecraft
+	if actor and actor.magecraft and actor.magecraft.opened and lib then
+		local pending = actor.magecraft.pending
+		if pending and (pending.zone ~= game.zone.short_name or pending.level ~= game.level.level) then
+			lib.caster.interrupt(actor, "離開施術區域")
+		end
+		lib.resolver.checkField(actor)
+	end
 end)
 
 class:bindHook("Game:alterGameMenu", function(self, data)
@@ -76,7 +62,15 @@ class:bindHook("Game:alterGameMenu", function(self, data)
 	if not actor then return end
 	table.insert(data.menu, 1, { "魔術回路", function()
 		data.unregister()
-		grant(actor)
+		migrate(actor)
 		game:registerDialog(require("mod.dialogs.MagecraftCircuitDialog").new(actor))
 	end })
+	if actor.magecraft and actor.magecraft.opened then
+		table.insert(data.menu, 2, { "從者與令咒", function()
+			data.unregister()
+			game:registerDialog(require("mod.dialogs.MagecraftContractDialog").new(actor))
+		end })
+	end
 end)
+
+dofile("/hooks/magecraft/parts/world.lua")

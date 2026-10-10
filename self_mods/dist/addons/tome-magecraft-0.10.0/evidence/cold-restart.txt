@@ -1,0 +1,5 @@
+OLD_ENGINE_GROUP_TERMINATED=1098941
+NEW_ENGINE_GROUP=1105853 SAME_HOME=/tmp/tome-magecraft-contract-tests/home
+[32m[ OK ][0m 已到主選單
+[33m[WARN][0m 主選單的 Return 沒有生效（第 1 次），重試……
+COLD_ENGINE_BOOT_READY

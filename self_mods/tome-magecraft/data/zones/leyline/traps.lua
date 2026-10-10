@@ -1,0 +1,1 @@
+-- No randomly placed traps.

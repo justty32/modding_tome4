@@ -1,0 +1,2 @@
+defineTile("A", "MAGECRAFT_ACADEMY")
+return {"???", "?A?", "???"}

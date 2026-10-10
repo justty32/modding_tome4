@@ -1,0 +1,16 @@
+Captured tools/verify.sh magecraft command output, 2026-10-10
+Exit status: 0
+Scratch /tmp/tome4-verify.TBFgFD was automatically removed on exit.
+[MAGECRAFT] selfcheck resource = OK
+[MAGECRAFT] selfcheck pool = OK
+[MAGECRAFT] selfcheck effects = OK
+[MAGECRAFT] selfcheck slots = OK
+[MAGECRAFT] selfcheck formula = OK
+[MAGECRAFT] selfcheck state = OK
+[MAGECRAFT] selfcheck dialogs = OK
+[MAGECRAFT] selfcheck research = OK
+[MAGECRAFT] selfcheck servants = OK
+[MAGECRAFT] selfcheck visuals = OK
+[MAGECRAFT] selfcheck world = OK
+[MAGECRAFT] hook complete
+「magecraft」hook complete，11 項 selfcheck 全過。

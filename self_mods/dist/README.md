@@ -2,6 +2,13 @@
 
 本工作區產出的**可對外使用產物**統一放這裡,等待被使用/發佈。這裡只放產物,不放原始碼(addon 原始碼在同層的 `self_mods/tome-*/`)。
 
+## 現有成品
+
+| 版本 | 內容與證據 |
+|---|---|
+| [Magecraft 0.10.0](addons/tome-magecraft-0.10.0/SOURCE.md) | 目前交付版：組成魔術、研究、從者、視聽效果；含套件、hash、驗證與展示錄影 |
+| [Magecraft 0.9.0](addons/tome-magecraft-0.9.0/SOURCE.md) | 保留的機制基線；尚未加入 v0.10 視聽實作 |
+
 ## 結構
 
 ```text

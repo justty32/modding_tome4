@@ -2,16 +2,19 @@ long_name = "Magecraft"
 short_name = "magecraft"
 for_module = "tome"
 version = { 1, 7, 6 }
-addon_version = { 0, 3, 0 }
+addon_version = { 0, 10, 0 }
 weight = 100
 author = { "tome4-modkit" }
 homepage = "-"
-description = [[型月風組成魔術垂直切片。
+description = [[組成魔術與契約機制。
 
-任何職業都能揭露先天魔術回路，將属性、系統與節數刻入三個初始術式槽，
-用不會自然回復的 Od 施術。多節術式會詠唱、受擊或移動時中斷，連續施術則累積回路過熱。]]
+任何職業都能在魔術學院開通回路，研究六元素、六系統與四節構成。
+組合刻印、禮裝、起源與固定結界，用不會自然回復的 Od 施術；過熱與中斷構成代價。
+召喚七職階從者會封存魔力容量，可透過寶具與三劃令咒改變戰局。
+元素術式、詠唱、固定結界、地脈預警及寶具具有動態粒子與音效回饋。]]
 tags = { "magic", "talents", "fgo" }
 
 data = true
 hooks = true
 overload = true
+superload = true

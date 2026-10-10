@@ -1,0 +1,1037 @@
+SOURCE /tmp/tome-magecraft-visuals-tests/run.log
+[PROBE.MAGECRAFT_VISUALS] fire_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 226 (34x34)
+[Actor:move]	44522	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	44524	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_reinforcement_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_reinforcement_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_reinforcement_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 222 (34x34)
+Deleting shader 46 (is clone 0)
+[Actor:move]	45101	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	45103	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_projection_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_projection_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_projection_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 227 (34x34)
+[Actor:move]	45680	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	45682	visual probe actor	(forced) move from	nil	nil	to	12	10
+[Actor:move]	45683	燼火使魔	(forced) move from	nil	nil	to	11	10
+[PARTY] New member, add after	燼火使魔	visual probe actor
+Adding entity	45683	after	45680
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_familiar_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_familiar_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_familiar_native_sound_source = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] fire_familiar_familiar_image = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 229 (34x34)
+[Actor:move]	46261	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	46263	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	COLD	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 230 (34x34)
+[Actor:move]	46840	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	46842	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_reinforcement_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_reinforcement_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_reinforcement_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 228 (34x34)
+[Actor:move]	47419	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	47421	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	COLD	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_projection_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_projection_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_projection_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 232 (34x34)
+[Actor:move]	47998	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	48000	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_transmutation_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_transmutation_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] water_transmutation_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 233 (34x34)
+[Actor:move]	48577	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	48579	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[KNOCKBACK] from	10	10	over	1
+[KNOCKBACK] try	13	10	0
+[KNOCKBACK] ok knocked to	13	10	::
+[Actor:move]	48579	visual probe actor	(forced) move from	12	10	to	13	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 234 (34x34)
+[Actor:move]	49156	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	49158	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_reinforcement_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_reinforcement_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_reinforcement_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 235 (34x34)
+[Actor:move]	49735	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	49737	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[LOG]	Visual probe actor被定身在原地。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_projection_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_projection_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_projection_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 237 (34x34)
+[Actor:move]	50314	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	50316	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_transmutation_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_transmutation_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] earth_transmutation_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 240 (34x34)
+[Actor:move]	50893	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	50895	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	LIGHTNING	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[LOG]	Visual probe actor被繳械！
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 242 (34x34)
+[Actor:move]	51472	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	51474	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_reinforcement_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_reinforcement_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_reinforcement_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 243 (34x34)
+[Actor:move]	52051	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	52053	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	LIGHTNING	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[PULL] from	12	12	towards	12	10	over	1
+[PULL] try	nil	nil	0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_projection_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_projection_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_projection_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 244 (34x34)
+[Actor:move]	52630	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	52632	visual probe actor	(forced) move from	nil	nil	to	12	10
+[Actor:move]	52633	疾風使魔	(forced) move from	nil	nil	to	11	9
+[PARTY] New member, add after	疾風使魔	visual probe actor
+Adding entity	52633	after	52630
+[LOG]	Visual probe actor的眼睛閃出光芒。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_familiar_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_familiar_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_familiar_native_sound_source = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] air_familiar_familiar_image = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 246 (34x34)
+[Actor:move]	53211	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	53213	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	ARCANE	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[LOG]	Visual probe actor被沉默！
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 247 (34x34)
+[Actor:move]	53790	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	53792	visual probe actor	(forced) move from	nil	nil	to	12	10
+[LOG]	固定結界建立於 (10, 10)，半徑 2，維持 4 回合；離開範圍失去效果。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_ward_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_ward_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] ether_ward_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 248 (34x34)
+[Actor:move]	54369	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	54371	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	DARKNESS	35
+[PROJECTOR] after difficulty dam	35
+[PROJECTOR] res	0	1	 on dam	35
+[PROJECTOR] after resists dam	35
+[PROJECTOR] after flat damage armor	35	0
+[PROJECTOR] final dam after static checks	35
+[PROJECTOR] final dam after hooks and callbacks	35
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_interference_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_interference_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_interference_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 249 (34x34)
+[Actor:move]	54948	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	54950	visual probe actor	(forced) move from	nil	nil	to	12	10
+[LOG]	固定結界建立於 (10, 10)，半徑 2，維持 4 回合；離開範圍失去效果。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_ward_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_ward_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_ward_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 250 (34x34)
+[Actor:move]	55527	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	55529	visual probe actor	(forced) move from	nil	nil	to	12	10
+[Actor:move]	55527	visual probe actor	(forced) move from	10	10	to	12	12
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_transmutation_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_transmutation_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] imaginary_transmutation_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 253 (34x34)
+[Actor:move]	56106	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	56108	劍士	(forced) move from	nil	nil	to	11	11
+[PARTY] New member, add after	劍士	visual probe actor
+Adding entity	56108	after	56106
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] saber_servant_image = PASS
+[Actor:move]	56108	劍士	(forced) move from	11	11	to	11	10
+[Actor:move]	56110	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	193.2
+[PROJECTOR] after difficulty dam	193.2
+[PROJECTOR] res	0	1	 on dam	193.2
+[PROJECTOR] after resists dam	193.2
+[PROJECTOR] after flat damage armor	193.2	0
+[PROJECTOR] final dam after static checks	193.2
+[PROJECTOR] final dam after hooks and callbacks	193.2
+[LOG]	劍士的周圍產生了一道護盾。
+[SHADER] Loading from /data/gfx/shaders/shield.lua
+[SHADER] Loaded shader with totalname	shield[color=vec3(0.4,0.7,1),shieldIntensity=0.2]
+New GL Shader program 31
+*p 31: Uniform: 0: 8B5E tex
+*p 31: Uniform: 1: 1406 tick
+*p 31: Uniform: 2: 1406 tick_start
+*p 31: Uniform: 3: 1406 aadjust
+*p 31: Uniform: 4: 8B51 color
+*p 31: Uniform: 5: 1406 time_factor
+*p 31: Uniform: 6: 8B51 impact_color
+*p 31: Uniform: 7: 8B50 impact
+*p 31: Uniform: 8: 1406 impact_tick
+*p 31: Uniform: 9: 1406 impact_time
+*p 31: Uniform: 10: 1406 ellipsoidalFactor
+*p 31: Uniform: 11: 1406 oscillationSpeed
+*p 31: Uniform: 12: 1406 antialiasingRadius
+*p 31: Uniform: 13: 1406 shieldIntensity
+*p 31: Uniform: 14: 1406 wobblingPower
+*p 31: Uniform: 15: 1406 wobblingSpeed
+*p 31: Uniform: 16: 1406 horizontalScrollingSpeed
+*p 31: Uniform: 17: 1406 verticalScrollingSpeed
+[SHADER] setting reset param	tick_start	418398
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] saber_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] saber_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] saber_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 278 (34x34)
+[Actor:move]	56687	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	56689	弓士	(forced) move from	nil	nil	to	9	11
+[PARTY] New member, add after	弓士	visual probe actor
+Adding entity	56689	after	56687
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] archer_servant_image = PASS
+[Actor:move]	56689	弓士	(forced) move from	9	11	to	11	10
+[Actor:move]	56691	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	168
+[PROJECTOR] after difficulty dam	168
+[PROJECTOR] res	0	1	 on dam	168
+[PROJECTOR] after resists dam	168
+[PROJECTOR] after flat damage armor	168	0
+[PROJECTOR] final dam after static checks	168
+[PROJECTOR] final dam after hooks and callbacks	168
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] archer_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] archer_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] archer_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 280 (34x34)
+[Actor:move]	57268	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	57270	槍士	(forced) move from	nil	nil	to	11	11
+[PARTY] New member, add after	槍士	visual probe actor
+Adding entity	57270	after	57268
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] lancer_servant_image = PASS
+[Actor:move]	57270	槍士	(forced) move from	11	11	to	11	10
+[Actor:move]	57272	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	184.8
+[PROJECTOR] after difficulty dam	184.8
+[PROJECTOR] res	0	1	 on dam	184.8
+[PROJECTOR] after resists dam	184.8
+[PROJECTOR] after flat damage armor	184.8	0
+[PROJECTOR] final dam after static checks	184.8
+[PROJECTOR] final dam after hooks and callbacks	184.8
+checkHit	7	vs	100	=> chance to hit	0
+[LOG]	Visual probe actor被定身在原地。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] lancer_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] lancer_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] lancer_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 284 (34x34)
+[Actor:move]	57849	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	57851	騎士	(forced) move from	nil	nil	to	10	11
+[PARTY] New member, add after	騎士	visual probe actor
+Adding entity	57851	after	57849
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] rider_servant_image = PASS
+[Actor:move]	57851	騎士	(forced) move from	10	11	to	11	10
+[Actor:move]	57853	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	LIGHTNING	168
+[PROJECTOR] after difficulty dam	168
+[PROJECTOR] res	0	1	 on dam	168
+[PROJECTOR] after resists dam	168
+[PROJECTOR] after flat damage armor	168	0
+[PROJECTOR] final dam after static checks	168
+[PROJECTOR] final dam after hooks and callbacks	168
+[KNOCKBACK] from	11	11	over	3
+[KNOCKBACK] try	13	10	2
+[KNOCKBACK] try	14	10	1	::
+[KNOCKBACK] try	15	10	0	::
+[KNOCKBACK] ok knocked to	15	10	::
+[Actor:move]	57853	visual probe actor	(forced) move from	12	10	to	15	10
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] rider_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] rider_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] rider_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 279 (34x34)
+[Actor:move]	58430	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	58432	術士	(forced) move from	nil	nil	to	9	9
+[PARTY] New member, add after	術士	visual probe actor
+Adding entity	58432	after	58430
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] caster_servant_image = PASS
+[Actor:move]	58432	術士	(forced) move from	9	9	to	11	10
+[Actor:move]	58434	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	ARCANE	201.6
+[PROJECTOR] after difficulty dam	201.6
+[PROJECTOR] res	0	1	 on dam	201.6
+[PROJECTOR] after resists dam	201.6
+[PROJECTOR] after flat damage armor	201.6	0
+[PROJECTOR] final dam after static checks	201.6
+[PROJECTOR] final dam after hooks and callbacks	201.6
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] caster_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] caster_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] caster_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 287 (34x34)
+[Actor:move]	59011	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	59013	暗殺者	(forced) move from	nil	nil	to	9	10
+[PARTY] New member, add after	暗殺者	visual probe actor
+Adding entity	59013	after	59011
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] assassin_servant_image = PASS
+[Actor:move]	59013	暗殺者	(forced) move from	9	10	to	11	10
+[Actor:move]	59015	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	DARKNESS	210
+[PROJECTOR] after difficulty dam	210
+[PROJECTOR] res	0	1	 on dam	210
+[PROJECTOR] after resists dam	210
+[PROJECTOR] after flat damage armor	210	0
+[PROJECTOR] final dam after static checks	210
+[PROJECTOR] final dam after hooks and callbacks	210
+checkHit	7	vs	100	=> chance to hit	0
+[LOG]	Visual probe actor速度減慢了。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] assassin_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] assassin_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] assassin_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 293 (34x34)
+[Actor:move]	59592	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[Actor:move]	59594	狂戰士	(forced) move from	nil	nil	to	11	11
+[PARTY] New member, add after	狂戰士	visual probe actor
+Adding entity	59594	after	59592
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] berserker_servant_image = PASS
+[Actor:move]	59594	狂戰士	(forced) move from	11	11	to	11	10
+[Actor:move]	59596	visual probe actor	(forced) move from	nil	nil	to	12	10
+[PROJECTOR] starting dam	PHYSICAL	235.2
+[PROJECTOR] after difficulty dam	235.2
+[PROJECTOR] res	0	1	 on dam	235.2
+[PROJECTOR] after resists dam	235.2
+[PROJECTOR] after flat damage armor	235.2	0
+[PROJECTOR] final dam after static checks	235.2
+[PROJECTOR] final dam after hooks and callbacks	235.2
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] berserker_noble_true_useTalent = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] berserker_noble_native_construct_and_draw = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] berserker_noble_native_sound_source = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 281 (34x34)
+[Actor:move]	60173	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[LOG]	Visual probe actor 開始詠唱。
+[LOG]	2節・水・強化開始詠唱（2 回合）。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] true_multi_turn_cast_owns_live_chant = PASS
+[LOG]	Visual probe actor 的詠唱結束。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] chant_completion_replaces_owned_visual = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 295 (34x34)
+[Actor:move]	60751	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[LOG]	Visual probe actor 開始詠唱。
+[LOG]	2節・水・強化開始詠唱（2 回合）。
+[LOG]	Visual probe actor 的詠唱結束。
+[LOG]	詠唱因movement中斷；Od 不會退還。
+[Actor:move]	60751	visual probe actor	(forced) move from	10	10	to	10	11
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] real_movement_interrupt_reclaims_chant = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 297 (34x34)
+[Actor:move]	61329	visual probe actor	(forced) move from	nil	nil	to	10	10
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] map_actor_registration_positive_control = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] map_actor_native_render_positive_control = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] actor_remove_stops_native_handle = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] finite_emitters_observed = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] awaiting actual native finite-emitter expiry; read final overall tag
+[PROBE.MAGECRAFT_SUITE]	visuals	EXECUTED
+[LOG]	#UID:56108:0#劍士擊中Visual probe actor造成#WHITE#193 物理#LAST#傷害。
+[LOG]	#UID:56689:0#弓士擊中Visual probe actor造成#WHITE#168 物理#LAST#傷害。
+[LOG]	#UID:46261:0#Visual probe actor擊中Visual probe actor造成#1133F3#35 寒冷#LAST#傷害。
+[LOG]	#UID:57270:0#槍士擊中Visual probe actor造成#WHITE#184 物理#LAST#傷害。
+[LOG]	#UID:48577:0#Visual probe actor擊中Visual probe actor造成#WHITE#35 物理#LAST#傷害。
+[LOG]	#UID:47419:0#Visual probe actor擊中Visual probe actor造成#1133F3#35 寒冷#LAST#傷害。
+[LOG]	#UID:57851:0#騎士擊中Visual probe actor造成#ROYAL_BLUE#168 閃電#LAST#傷害。
+[LOG]	#UID:59594:0#狂戰士擊中Visual probe actor造成#WHITE#235 物理#LAST#傷害。
+[LOG]	#UID:54369:0#Visual probe actor擊中Visual probe actor造成#GREY#35 暗影#LAST#傷害。
+[LOG]	#UID:52051:0#Visual probe actor擊中Visual probe actor造成#ROYAL_BLUE#35 閃電#LAST#傷害。
+[LOG]	#UID:53211:0#Visual probe actor擊中Visual probe actor造成#PURPLE#35 奧術#LAST#傷害。
+[LOG]	#UID:50893:0#Visual probe actor擊中Visual probe actor造成#ROYAL_BLUE#35 閃電#LAST#傷害。
+[LOG]	#UID:49735:0#Visual probe actor擊中Visual probe actor造成#WHITE#35 物理#LAST#傷害。
+[LOG]	#UID:59013:0#暗殺者擊中Visual probe actor造成#GREY#210 暗影#LAST#傷害。
+[LOG]	#UID:50314:0#Visual probe actor受到#LIGHT_GREEN#28 治療#LAST#。
+[LOG]	Visual probe actor受到來自#UID:58432:0#術士的#LIGHT_GREEN#3000 治療#LAST#。
+[LOG]	#UID:58432:0#術士擊中Visual probe actor造成#PURPLE#201 奧術#LAST#傷害。
+[LOG]	#UID:58432:0#術士受到#LIGHT_GREEN#120 治療#LAST#。
+[LOG]	#UID:43943:0#Visual probe actor擊中Visual probe actor造成#LIGHT_RED#35 火焰#LAST#傷害。
+[PROBE.MAGECRAFT_VISUALS] finite_native_emitters_expire = PASS
+[PROBE.MAGECRAFT_VISUALS] finite_emitters_removed_by_engine_display = PASS
+[PROBE.MAGECRAFT_VISUALS] coverage_21_recipes_and_7_nobles = PASS
+[PROBE.MAGECRAFT_VISUALS] overall = PASS passed=103 failed=0
+
+SOURCE /tmp/tome-magecraft-visuals-tests/run.log
+[PROBE.MAGECRAFT_ASSETS] npc_MENTOR = PASS
+[resolveObject] CREATE FOR	40766	魔術補給員	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	98.468355959507	103.5
+[resolveObject] CREATED OBJECT:	40767	榆木邪惡法杖	tries left:	4
+[resolveObject]	40767	榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40766	魔術補給員	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Ego	55.340673017861	65.5
+[resolveObject] CREATED OBJECT:	40768	法力編織的亞麻長袍	tries left:	4
+fight: 	法力編織的亞麻長袍	榆木邪惡法杖	::	OFFHAND	BODY
+[resolveObject]	40768	法力編織的亞麻長袍	added to inventory	BODY
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_SUPPLIER = PASS
+[resolveObject] CREATE FOR	40772	英靈契約師	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	99.012732102539	103.5
+[resolveObject] CREATED OBJECT:	40773	白蠟元素法杖	tries left:	4
+[resolveObject]	40773	白蠟元素法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40772	英靈契約師	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Ego	34.519720864254	65.5
+[resolveObject] CREATED OBJECT:	40774	閃電之 (#RESIST#)亞麻長袍	tries left:	4
+fight: 	閃電之 (#RESIST#)亞麻長袍	白蠟元素法杖	::	OFFHAND	BODY
+[resolveObject]	40774	閃電之 (#RESIST#)亞麻長袍	added to inventory	BODY
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_CONTRACTOR = PASS
+[resolveObject] CREATE FOR	40778	術式研究員	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected Double Ego	8.9951615862071	20.5
+[resolveObject] CREATED OBJECT:	40779	短的命運之榆木邪惡法杖	tries left:	4
+[resolveObject]	40779	短的命運之榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40778	術式研究員	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Ego	21.702455811017	65.5
+[resolveObject] CREATED OBJECT:	40785	法力編織的亞麻長袍	tries left:	4
+fight: 	法力編織的亞麻長袍	短的命運之榆木邪惡法杖	::	false	BODY
+[resolveObject]	40785	法力編織的亞麻長袍	added to inventory	BODY
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_RESEARCHER = PASS
+[resolveObject] CREATE FOR	40789	斷句衛兵	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	86.996681253541	103.5
+[resolveObject] CREATED OBJECT:	40790	榆木邪惡法杖	tries left:	4
+[resolveObject]	40790	榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40789	斷句衛兵	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected basic	96.876509259543	103.5
+[resolveObject] CREATED OBJECT:	40791	linen robe	tries left:	4
+fight: 	linen robe	榆木邪惡法杖	::	OFFHAND	BODY
+[resolveObject]	40791	linen robe	added to inventory	BODY
+[resolveObject] CREATE FOR	40789	斷句衛兵	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40792	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40792	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	斷句衛兵	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_SKIRMISHER = PASS
+[resolveObject] CREATE FOR	40793	封聲監督者	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	97.27481824655	103.5
+[resolveObject] CREATED OBJECT:	40794	榆木元素法杖	tries left:	4
+[resolveObject]	40794	榆木元素法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40793	封聲監督者	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Ego	30.089127130711	65.5
+[resolveObject] CREATED OBJECT:	40795	法力編織的亞麻長袍	tries left:	4
+fight: 	法力編織的亞麻長袍	榆木元素法杖	::	OFFHAND	BODY
+[resolveObject]	40795	法力編織的亞麻長袍	added to inventory	BODY
+[resolveObject] CREATE FOR	40793	封聲監督者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40799	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40799	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	封聲監督者	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_NULLIFIER = PASS
+[resolveObject] CREATE FOR	40800	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	96.141552307792	103.5
+[resolveObject] CREATED OBJECT:	40801	白蠟元素法杖	tries left:	4
+[resolveObject]	40801	白蠟元素法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40800	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Double Ego	2.431546545688	20.5
+[resolveObject] CREATED OBJECT:	40802	枯萎之 (#RESIST#)心靈編織的亞麻長袍	tries left:	4
+fight: 	枯萎之 (#RESIST#)心靈編織的亞麻長袍	白蠟元素法杖	::	OFFHAND	BODY
+[resolveObject]	40802	枯萎之 (#RESIST#)心靈編織的亞麻長袍	added to inventory	BODY
+[resolveObject] CREATE FOR	40800	燃脈構裝師	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40808	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40808	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	燃脈構裝師	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_ELEMENTAL = PASS
+[resolveObject] CREATE FOR	40809	吸脈獵手	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected Ego	65.48834130319	65.5
+[resolveObject] CREATED OBJECT:	40810	守護之榆木邪惡法杖	tries left:	4
+[resolveObject]	40810	守護之榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40809	吸脈獵手	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Double Ego	8.3101430056407	20.5
+[resolveObject] CREATED OBJECT:	40814	心靈編織的腐蝕之 (#RESIST#)亞麻長袍	tries left:	4
+fight: 	心靈編織的腐蝕之 (#RESIST#)亞麻長袍	守護之榆木邪惡法杖	::	OFFHAND	BODY
+[resolveObject]	40814	心靈編織的腐蝕之 (#RESIST#)亞麻長袍	added to inventory	BODY
+[resolveObject] CREATE FOR	40809	吸脈獵手	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40820	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40820	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	吸脈獵手	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_DRAINER = PASS
+[resolveObject] CREATE FOR	40821	斷詠守門者	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected Ego	56.382101538564	65.5
+[resolveObject] CREATED OBJECT:	40822	有效的榆木邪惡法杖	tries left:	4
+[resolveObject]	40822	有效的榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40821	斷詠守門者	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected basic	83.640288607366	103.5
+[resolveObject] CREATED OBJECT:	40826	linen robe	tries left:	4
+fight: 	linen robe	有效的榆木邪惡法杖	::	OFFHAND	BODY
+[resolveObject]	40826	linen robe	added to inventory	BODY
+[resolveObject] CREATE FOR	40821	斷詠守門者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CORE"}
+[resolveObject] CREATED OBJECT:	40827	地脈結晶核心	tries left:	1
+[resolveObject] adding to main inventory:	40827	地脈結晶核心
+[ActorObjectUse] useObjectEnable: 	地脈結晶核心	by	斷詠守門者	inven/slot	1	nil
+[resolveObject] CREATE FOR	40821	斷詠守門者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CATALYST"}
+[resolveObject] CREATED OBJECT:	40828	英靈契約媒材	tries left:	1
+[resolveObject] adding to main inventory:	40828	英靈契約媒材
+[ActorObjectUse] useObjectEnable: 	英靈契約媒材	by	斷詠守門者	inven/slot	1	nil
+[resolveObject] CREATE FOR	40821	斷詠守門者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_OD_GEM"}
+[resolveObject] CREATED OBJECT:	40829	充能 Od 寶石	tries left:	1
+[resolveObject] adding to main inventory:	40829	充能 Od 寶石
+[ActorObjectUse] useObjectEnable: 	充能 Od 寶石	by	斷詠守門者	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_GUARDIAN_1 = PASS
+[resolveObject] CREATE FOR	40830	灼脈核心	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected Ego	51.320223170756	65.5
+[resolveObject] CREATED OBJECT:	40831	短的榆木元素法杖	tries left:	4
+[resolveObject]	40831	短的榆木元素法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40830	灼脈核心	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Double Ego	14.584720540346	20.5
+[resolveObject] CREATED OBJECT:	40835	心靈編織的枯萎之 (#RESIST#)亞麻長袍	tries left:	4
+fight: 	心靈編織的枯萎之 (#RESIST#)亞麻長袍	短的榆木元素法杖	::	false	BODY
+[resolveObject]	40835	心靈編織的枯萎之 (#RESIST#)亞麻長袍	added to inventory	BODY
+[resolveObject] CREATE FOR	40830	灼脈核心	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CORE"}
+[resolveObject] CREATED OBJECT:	40841	地脈結晶核心	tries left:	1
+[resolveObject] adding to main inventory:	40841	地脈結晶核心
+[ActorObjectUse] useObjectEnable: 	地脈結晶核心	by	灼脈核心	inven/slot	1	nil
+[resolveObject] CREATE FOR	40830	灼脈核心	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CATALYST"}
+[resolveObject] CREATED OBJECT:	40842	英靈契約媒材	tries left:	1
+[resolveObject] adding to main inventory:	40842	英靈契約媒材
+[ActorObjectUse] useObjectEnable: 	英靈契約媒材	by	灼脈核心	inven/slot	1	nil
+[resolveObject] CREATE FOR	40830	灼脈核心	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_OD_GEM"}
+[resolveObject] CREATED OBJECT:	40843	充能 Od 寶石	tries left:	1
+[resolveObject] adding to main inventory:	40843	充能 Od 寶石
+[ActorObjectUse] useObjectEnable: 	充能 Od 寶石	by	灼脈核心	inven/slot	1	nil
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_GUARDIAN_2 = PASS
+[resolveObject] CREATE FOR	40844	空域監察者	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	93.273225351417	103.5
+[resolveObject] CREATED OBJECT:	40845	榆木羣星法杖	tries left:	4
+[resolveObject]	40845	榆木羣星法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40844	空域監察者	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected Double Ego	17.79042758194	20.5
+[resolveObject] CREATED OBJECT:	40846	法力編織的精神之 (#RESIST#)亞麻長袍	tries left:	4
+fight: 	法力編織的精神之 (#RESIST#)亞麻長袍	榆木羣星法杖	::	OFFHAND	BODY
+[resolveObject]	40846	法力編織的精神之 (#RESIST#)亞麻長袍	added to inventory	BODY
+[resolveObject] CREATE FOR	40844	空域監察者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CORE"}
+[resolveObject] CREATED OBJECT:	40852	地脈結晶核心	tries left:	1
+[resolveObject] adding to main inventory:	40852	地脈結晶核心
+[ActorObjectUse] useObjectEnable: 	地脈結晶核心	by	空域監察者	inven/slot	1	nil
+[resolveObject] CREATE FOR	40844	空域監察者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_CATALYST"}
+[resolveObject] CREATED OBJECT:	40853	英靈契約媒材	tries left:	1
+[resolveObject] adding to main inventory:	40853	英靈契約媒材
+[ActorObjectUse] useObjectEnable: 	英靈契約媒材	by	空域監察者	inven/slot	1	nil
+[resolveObject] CREATE FOR	40844	空域監察者	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_OD_GEM"}
+[resolveObject] CREATED OBJECT:	40854	充能 Od 寶石	tries left:	1
+[resolveObject] adding to main inventory:	40854	充能 Od 寶石
+[ActorObjectUse] useObjectEnable: 	充能 Od 寶石	by	空域監察者	inven/slot	1	nil
+libpng warning: iCCP: known incorrect sRGB profile
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] npc_GUARDIAN_3 = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] eleven_npc_images_distinct = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_REAGENT = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_CORE = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_CATALYST = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_RESEARCH_GEM = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_OD_GEM = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_AMPLIFIER = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_ECONOMIZER = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] object_STABILIZER = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] enemy_talent_DISRUPT = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] enemy_talent_SILENCE = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] enemy_talent_DRAIN = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] enemy_talent_ERUPTION = PASS
+[resolveObject] CREATE FOR	40863	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	97.823645959684	103.5
+[resolveObject] CREATED OBJECT:	40864	榆木元素法杖	tries left:	4
+[resolveObject]	40864	榆木元素法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40863	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected basic	86.616525099873	103.5
+[resolveObject] CREATED OBJECT:	40865	linen robe	tries left:	4
+fight: 	linen robe	榆木元素法杖	::	OFFHAND	BODY
+[resolveObject]	40865	linen robe	added to inventory	BODY
+[resolveObject] CREATE FOR	40863	燃脈構裝師	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40866	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40866	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	燃脈構裝師	inven/slot	1	nil
+[Actor:move]	40863	燃脈構裝師	(forced) move from	nil	nil	to	10	9
+[Actor:move]	40867	visual warning target	(forced) move from	nil	nil	to	12	9
+[LOG]	#ORANGE#燃脈構裝師鎖定地脈燃爆：座標 (12,9)，下次行動引爆半徑 1！
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] warning_true_talent_before_damage = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] warning_fixed_map_registration = PASS
+[PROJECTOR] starting dam	FIRE	26
+[PROJECTOR] after difficulty dam	26
+[PROJECTOR] res	0	1	 on dam	26
+[PROJECTOR] after resists dam	26
+[PROJECTOR] after flat damage armor	26	0
+[PROJECTOR] final dam after static checks	26
+[PROJECTOR] final dam after hooks and callbacks	26
+[LOG]	燃脈構裝師的地脈燃爆引爆！
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] warning_real_act_detonates_cleans_handle = PASS
+[LOG]	#ORANGE#燃脈構裝師鎖定地脈燃爆：座標 (12,9)，下次行動引爆半徑 1！
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] warning_actor_death_stops_native_handle = PASS
+[resolveObject] CREATE FOR	40868	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="weapon", autoreq=true, subtype="staff"}
+[TOME ENTITY FILTER] selected basic	96.401256870921	103.5
+[resolveObject] CREATED OBJECT:	40869	榆木邪惡法杖	tries left:	4
+[resolveObject]	40869	榆木邪惡法杖	added to inventory	MAINHAND
+[resolveObject] CREATE FOR	40868	燃脈構裝師	do_wear/tries:	true	5	filter:
+	{type="armor", autoreq=true, subtype="cloth"}
+[TOME ENTITY FILTER] selected basic	79.908485180095	103.5
+[resolveObject] CREATED OBJECT:	40870	linen robe	tries left:	4
+fight: 	linen robe	榆木邪惡法杖	::	OFFHAND	BODY
+[resolveObject]	40870	linen robe	added to inventory	BODY
+[resolveObject] CREATE FOR	40868	燃脈構裝師	do_wear/tries:	nil	2	filter:
+	{defined="MAGECRAFT_REAGENT"}
+[resolveObject] CREATED OBJECT:	40871	地脈殘響	tries left:	1
+[resolveObject] adding to main inventory:	40871	地脈殘響
+[ActorObjectUse] useObjectEnable: 	地脈殘響	by	燃脈構裝師	inven/slot	1	nil
+[Actor:move]	40868	燃脈構裝師	(forced) move from	nil	nil	to	10	9
+[LOG]	#ORANGE#燃脈構裝師鎖定地脈燃爆：座標 (12,9)，下次行動引爆半徑 1！
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] field_before_transition_native_and_buff = PASS
+[SAVEFILE PIPE] Already saving data	zone	autotest	waiting for finish before piping...
+[SAVEFILE PIPE] force waiting
+Updating zone name	魔術研究學院
+C Map minimap texture: 275 (50x50; 64x64)
+Make wait background texture 304 : 1024x1024 (1508617664, 0)
+[SAVEFILE PIPE] new save running in the pipe:	autotest	zone	::	zone-trollmire.teaz	::	table: 0x42c351d8	=>	table: 0x460d1cb0	(4640)
+Loading savefile 	/save/autotest/
+[SAVEFILE PIPE] unleashing save thread
+Saving zipname /save/autotest/zone-trollmire.teaz.tmp
+Saved zipname /save/autotest/zone-trollmire.teaz.tmp
+[SAVEFILE PIPE] Checking save	autotest	zone	/save/autotest/zone-trollmire.teaz.tmp
+Loading savefile 	/save/autotest/
+[SAVEFILE] checked validity of type	zone	 => 	all fine
+[LOG]	保存完畢。
+[SAVEFILE PIPE] on end	saveZone_md5
+[SAVEFILE PIPE] saving took 0 seconds
+Wait finished, counted 2716, 317 ticks
+[SAVEFILE PIPE] All pipe saving emptied, resuming next save
+[COROUTINE] registering	savefilepipe	thread: 0x43ffbce8
+[ZONE] Closed level map	1
+[ZONE] Left zone	魔術研究學院
+[ZONE] loading from last persistent	magecraft+leyline	table: 0x45adeea0
+[ZONE] using old zone	magecraft+leyline
+Loading zone persistance level	magecraft+leyline	1
+Make wait background texture 333 : 1024x1024 (1508617664, 0)
+C Map size 16:12 :: 192
+C Map seens texture: 338 (49x35)
+Wait finished, counted 75, 28 ticks
+Not gone east, no backup guardian
+Running on level loads	magecraft+leyline-1
+[Actor:move]	3263	autotest	(forced) move from	2	9	to	2	3
+[LOG]	#YELLOW_GREEN#這裏有一個返回研究學院(按 '<', '>' 或右鍵使用)。
+[PARTY] New member, add after	autotest	autotest
+Adding entity	3263	after	3263
+[LOG]	#TEAL#你感到稍微有點不安，開始小心前行。
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] true_changelevel_clears_warning = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] true_changelevel_clears_field_and_buff = PASS
+[SAVEFILE PIPE] force waiting
+Updating zone name	靈脈實戰區 (1)
+C Map minimap texture: 209 (50x50; 64x64)
+Make wait background texture 236 : 1024x1024 (-1298031880, 0)
+[SAVEFILE PIPE] new save running in the pipe:	autotest	zone	::	zone-magecraft+academy.teaz	::	table: 0x43d7da48	=>	table: 0x41573618	(2320)
+Loading savefile 	/save/autotest/
+[SAVEFILE PIPE] new save running in the pipe:	magecraft-ground-cleanup	entity	::	entity-visual_warning_target.teae	::	table: 0x44f3bf68	=>	table: 0x45be1a58	(5)
+Loading savefile 	/save/magecraft_ground_cleanup/
+[SAVEFILE PIPE] unleashing save thread
+Saving zipname /save/autotest/zone-magecraft+academy.teaz.tmp
+Saved zipname /save/autotest/zone-magecraft+academy.teaz.tmp
+Saved zipname /save/magecraft_ground_cleanup/entity-visual_warning_target.teae.tmp
+[SAVEFILE PIPE] Checking save	autotest	zone	/save/autotest/zone-magecraft+academy.teaz.tmp
+Loading savefile 	/save/autotest/
+[SAVEFILE] checked validity of type	zone	 => 	all fine
+[SAVEFILE PIPE] Checking save	magecraft-ground-cleanup	entity	/save/magecraft_ground_cleanup/entity-visual_warning_target.teae.tmp
+Loading savefile 	/save/magecraft_ground_cleanup/
+[SAVEFILE] checked validity of type	entity	 => 	all fine
+[LOG]	保存完畢。
+[SAVEFILE PIPE] on end	saveZone_md5
+[SAVEFILE PIPE] on end	saveEntity_md5
+[SAVEFILE PIPE] saving took 1 seconds
+Wait finished, counted 103, 140 ticks
+[COROUTINE] registering	savefilepipe	nil
+Loading savefile 	/save/magecraft_ground_cleanup/
+Make wait background texture 287 : 1024x1024 (-1298031880, 0)
+Wait finished, counted 17, 11 ticks
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] ground_cleanup_disk_roundtrip_distinct = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] ground_cleanup_survives_disk_roundtrip = PASS
+[COROUTINE] registering	savefilepipe	thread: 0x45253728
+[ZONE] Closed level map	1
+[ZONE] Left zone	靈脈實戰區
+[ZONE] loading from last persistent	trollmire	table: 0x42c351d8
+[ZONE] using old zone	trollmire
+Loading zone persistance level	trollmire	1
+Make wait background texture 314 : 1024x1024 (1508617664, 0)
+C Map size 16:12 :: 192
+C Map seens texture: 328 (75x50)
+Wait finished, counted 267, 38 ticks
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_01.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/flower_05.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/oak_foliage_summer_03.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/tiny_cypress_foliage_02.png
+Loading tile from tileset	/data/gfx/shockbolt/terrain/trees/light_small_wider_pine_foliage_01.png
+Not gone east, no backup guardian
+Running on level loads	trollmire-1
+[Actor:move]	3263	autotest	(forced) move from	2	3	to	0	32
+[LOG]	#YELLOW_GREEN#這裏有一個離開前往世界地圖(按 '<', '>' 或右鍵使用)。
+[PARTY] New member, add after	autotest	autotest
+Adding entity	3263	after	3263
+Entering tier1 zone for escort	tier1.1	1	0
+[1] = true
+[MUSIC] loading	Rainy Day.ogg	sound "/data/music/Rainy Day.ogg" : <static>
+[MUSIC] playing	Rainy Day.ogg	sound "/data/music/Rainy Day.ogg" : <static>
+[Actor:move]	3263	autotest	(forced) move from	0	32	to	0	32
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] restored_origin = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] overall = PASS passed=34 failed=0
+
+SOURCE /tmp/tome-magecraft-visuals-tests/run.log
+[PROBE.MAGECRAFT_EFFECT_VISUALS] CHANTING-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] CHANTING-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] CHANTING-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] CHANTING-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SCORCHED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SCORCHED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SCORCHED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SCORCHED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SLOWED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SLOWED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SLOWED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SLOWED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] MISTED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] MISTED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] MISTED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] MISTED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WARD-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WARD-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WARD-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WARD-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] REINFORCED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] REINFORCED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] REINFORCED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] REINFORCED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] BLADE-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] BLADE-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] BLADE-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] BLADE-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] HASTE-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] HASTE-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] HASTE-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] HASTE-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WEAKENED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WEAKENED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WEAKENED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] WEAKENED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SPELLGUARD-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SPELLGUARD-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SPELLGUARD-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SPELLGUARD-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] PHASE-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] PHASE-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] PHASE-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] PHASE-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] OVERHEATED-icon-upload = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] OVERHEATED-live-positive-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] OVERHEATED-refresh-no-leak = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] OVERHEATED-remove-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] expire-positive-before = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] expire-zero-countdown-still-live = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] expire-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] save-positive-before = PASS
+[COROUTINE] registering	savefilepipe	thread: 0x44228020
+[SAVEFILE PIPE] force waiting
+C Map minimap texture: 241 (50x50; 64x64)
+Make wait background texture 242 : 1024x1024 (1508617664, 0)
+[SAVEFILE PIPE] new save running in the pipe:	magecraft-visual-roundtrip	entity	::	entity-magecraft_effects_visual_roundtrip.teae	::	table: 0x44ed7948	=>	table: 0x429740b0	(2)
+Loading savefile 	/save/magecraft_visual_roundtrip/
+[SAVEFILE PIPE] unleashing save thread
+Saving zipname /save/magecraft_visual_roundtrip/entity-magecraft_effects_visual_roundtrip.teae.tmp
+Saved zipname /save/magecraft_visual_roundtrip/entity-magecraft_effects_visual_roundtrip.teae.tmp
+[SAVEFILE PIPE] Checking save	magecraft-visual-roundtrip	entity	/save/magecraft_visual_roundtrip/entity-magecraft_effects_visual_roundtrip.teae.tmp
+Loading savefile 	/save/magecraft_visual_roundtrip/
+[SAVEFILE] checked validity of type	entity	 => 	all fine
+[LOG]	保存完畢。
+[SAVEFILE PIPE] on end	saveEntity_md5
+[SAVEFILE PIPE] saving took 1 seconds
+Wait finished, counted 29, 140 ticks
+[COROUTINE] registering	savefilepipe	nil
+Loading savefile 	/save/magecraft_visual_roundtrip/
+Make wait background texture 282 : 1024x1024 (1508617664, 0)
+Wait finished, counted 20, 4 ticks
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] load-one-emitter-linked-to-effect = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] load-remove-reclaims = PASS
+C Map size 16:12 :: 192
+C Map seens texture: 282 (30x30)
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] map-change-single-owned-emitter = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] map-change-remove-reclaims = PASS
+[Actor:move]	61733	visual-death-fixture	(forced) move from	nil	nil	to	8	4
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] death-positive-before = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] death-clears-owned-emitters = PASS
+[Actor:move]	61734	visual-heat-fixture	(forced) move from	nil	nil	to	10	4
+[CALLBACK] upgrading to prioritized	talents_on_hit
+[CALLBACK] upgrading to prioritized	talents_on_rest
+[CALLBACK] upgrading to prioritized	talents_on_act_base
+[CALLBACK] upgrading to prioritized	talents_on_teleport
+[CALLBACK] upgrading to prioritized	talents_on_move
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] warm-indicator-live = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] severe-indicator-replaces = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] cooled-indicator-reclaims = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SUMMARY passed=61 failed=0

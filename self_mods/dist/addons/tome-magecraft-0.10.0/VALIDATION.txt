@@ -1,0 +1,85 @@
+Magecraft 0.10.0 — 2026-10-10
+Historical pre-tidy validation (48 Lua; current 50-Lua validation is below)
+Pure Lua: 613 PASS
+Lint: 48 Lua PASS
+verify: 「magecraft」hook complete，11 項 selfcheck 全過。
+verify raw: /tmp/tome4-verify.mcZeYJ/.t-engine/run.log
+Source/archive/deployed: all 48 Lua byte-identical
+Visual/audio feel and balance: awaiting user review. Videos have no audio track.
+
+
+SOURCE /tmp/tome-magecraft-complete/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_PREPARE] overall = PASS checks=2
+[PROBE.MAGECRAFT_KEYBOARD_LOAD]	[PROBE.MAGECRAFT_KEYBOARD] actual_key_damage=35 od_spent=18 turns=10 = PASS
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_UI] SUMMARY passed=33 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_REST] SUMMARY passed=14 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SELFTEST] overall = PASS checks=22
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SAVE] overall = PASS checks=11
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EDGES] overall = PASS checks=14
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_MECHANICS] overall = PASS passed=28 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_PROGRESSION] overall = PASS passed=30 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_KILLS] overall = PASS passed=14 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_SERVICES] SUMMARY passed=99 failed=0
+Lua/coroutine error lines: 0
+
+SOURCE /tmp/tome-magecraft-visuals-tests/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] awaiting actual native finite-emitter expiry; read final overall tag
+[PROBE.MAGECRAFT_VISUALS] overall = PASS passed=100 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SUMMARY passed=61 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] overall = FAIL passed=15 failed=19
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_ASSETS] overall = PASS passed=34 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_VISUALS] awaiting actual native finite-emitter expiry; read final overall tag
+[PROBE.MAGECRAFT_VISUALS] overall = PASS passed=103 failed=0
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_EFFECT_VISUALS] SUMMARY passed=61 failed=0
+Lua/coroutine error lines: 1
+
+SOURCE /tmp/tome-magecraft-summon-visuals/run.log
+[PROBE.MAGECRAFT_CONTRACT_LOAD]	[PROBE.MAGECRAFT_CONTRACTS] overall = PASS checks=107
+Lua/coroutine error lines: 1
+
+SOURCE /tmp/tome-magecraft-content-av/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_CONTENT] overall = PASS count=31
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_WORLD] overall = PASS (43 checks)
+Lua/coroutine error lines: 0
+
+SOURCE /tmp/tome-magecraft-journey/run.log
+[PROBE.MAGECRAFT_SUITE]	[PROBE.MAGECRAFT_JOURNEY] overall = PASS (33 checks)
+Lua/coroutine error lines: 0
+
+SOURCE /tmp/magecraft-visual-game-check.txt
+[PROBE.MAGECRAFT_GAME_LOAD]	[PROBE.MAGECRAFT_GAME_CHECK] overall = PASS checks=13
+Lua/coroutine error lines: 0
+
+SOURCE /tmp/magecraft-cold-check.txt
+[PROBE.MAGECRAFT_GAME_LOAD]	[PROBE.MAGECRAFT_GAME_CHECK] overall = PASS checks=13
+Lua/coroutine error lines: 0
+
+Historical-run clarification:
+The audiovisual raw log contains earlier failed asset-path assertions and a test-only
+SavefilePipe dead-coroutine cleanup error. The final rerun is preserved separately
+in evidence/av-final.txt: visuals 103, effects 61, assets 34 PASS.
+The contract raw log also contains the old synchronous SavefilePipe fixture cleanup error.
+The test helper now unregisters only its completed, empty savefile coroutine;
+no engine/vendor production behavior was changed. Later entity and full Game
+save/load regression, including process restart, passed.
+
+User accepted the review webpage visuals. Historical residue concern was tested:
+MAGECRAFT_RESIDUE 24/24 PASS; 142 actual Player moves, 3160ms outside FOV/viewport.
+Cast/hit/trace native emitters expired and disappeared from original map collections;
+returning to origin did not restore them. Attached buff movement/expiry, chant movement
+interruption and fixed field expiry/death/level change all passed. No production change.
+Evidence: evidence/residue-final.txt. Scratch stopped; raw log has no Lua/coroutine errors.
+
+Final behavior-preserving tidy validation (50 Lua):
+- Pure Lua: 613 assertions PASS.
+- Lint: 50 Lua / init 0 warnings PASS.
+- verify: 11 selfchecks PASS; command transcript: evidence/tidy-verify.txt.
+- Fresh engine: effects 61, residue 24, complete Game same-process ZIP reload 13 = 98 PASS.
+- Fresh log has no Lua Error or COROUTINE error. Scratch session stopped.
+- Fresh snapshot matches current product source (test fixtures excluded).
+- Source/archive/deployed product: all 50 Lua byte-identical; SHA256SUMS updated.
+- 32 Magecraft probes flatten PASS; 33 probe/test files Lua syntax PASS.
+- Bash tool syntax, review JS/Python syntax, git diff --check PASS.
+- Refactor only extracts effect visuals and load selfchecks; mechanical effect
+  definitions and selfcheck body are byte-identical to pre-tidy source.
+Evidence: evidence/tidy-playtest.txt. No new gameplay, art or balance changes.
