@@ -34,6 +34,28 @@ start_xvfb() {
     fi
 }
 
+# focus_game_window <Xvfb display>
+# Xvfb 沒有 window manager 時焦點可能仍在 root window，送按鍵前要明確聚焦。
+# 不使用呼叫者的 DISPLAY；只接受鎖檔指向 Xvfb 的本機 display，避免碰真桌面。
+focus_game_window() {
+    local disp="${1:-}" xvfb_pid="" window="" windows="" i=0
+    [[ "$disp" =~ ^:[0-9]+$ ]] || { warn "聚焦需要明確的 Xvfb display"; return 1; }
+    read -r xvfb_pid < "/tmp/.X${disp#:}-lock" 2>/dev/null || return 1
+    [ "$(ps -p "$xvfb_pid" -o comm= 2>/dev/null)" = "Xvfb" ] \
+        || { warn "拒絕聚焦非 Xvfb display：$disp"; return 1; }
+    while [ "$i" -lt 5 ]; do
+        windows="$(DISPLAY="$disp" xdotool search --onlyvisible --name 'Tales of Maj' 2>/dev/null)"
+        read -r window <<< "$windows"
+        if [ -n "$window" ]; then
+            DISPLAY="$disp" xdotool windowfocus "$window" && return 0
+        fi
+        sleep 1
+        i=$((i + 1))
+    done
+    warn "找不到可聚焦的遊戲視窗（$disp）"
+    return 1
+}
+
 # launch_game <scratch(--home 傳的那層)> <display> <run_log> <pid_file> [timeout_secs]
 #
 # 三件事改動前先讀：

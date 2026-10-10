@@ -36,6 +36,7 @@ send_lua() {
     local before after
     before="$(grep -ac '\[LUA\] ok' "$RUN_LOG" 2>/dev/null)"; before="${before:-0}"
 
+    focus_game_window "$DISP" || die "無法聚焦 Xvfb 遊戲視窗"
     DISPLAY="$DISP" xdotool keydown ctrl; sleep 0.3
     DISPLAY="$DISP" xdotool key l;        sleep 0.3
     DISPLAY="$DISP" xdotool keyup ctrl;   sleep 3

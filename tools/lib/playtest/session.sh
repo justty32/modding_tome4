@@ -121,6 +121,7 @@ _enter_new_game() {
     _shot mainmenu >/dev/null   # 失敗時要有畫面可看
     local tries=0 started=0
     while [ "$tries" -lt 4 ]; do
+        focus_game_window "$DISP" || die "無法聚焦 Xvfb 遊戲視窗"
         DISPLAY="$DISP" xdotool key --clearmodifiers Return
         if wait_log "$RUN_LOG" "\[$ADDON_UPPER\] hook complete|Lua Error" 60 "$game_pid"; then
             started=1; break

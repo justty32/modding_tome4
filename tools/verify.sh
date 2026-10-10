@@ -117,6 +117,7 @@ ok "已到主選單（firstrun 彈窗已跳過）"
 
 # 6) 見上方筆記 3)、4)：按 Return 觸發 New Game，hook 會在載入途中同步印出
 sleep 1
+focus_game_window "$DISP" || die "無法聚焦 Xvfb 遊戲視窗"
 DISPLAY="$DISP" xdotool key Return
 info "已送出 New Game（Return 鍵）"
 
