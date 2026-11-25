@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# 從使用者的 Steam 安裝把四類素材解進 vendor/。固化 AGENTS.md「Fresh clone / 環境還原」那節的手動步驟。
+# 從 Steam 安裝或官方 1.7.6 原始碼樹把素材解進 vendor/。
 #
 # 用法：
 #   tools/fetch-vendor.sh                       # 全部四步，已存在且完整的自動跳過
 #   tools/fetch-vendor.sh --only gfx            # 只跑一步（gfx 306MB 最慢，單獨跑方便重試）
 #   tools/fetch-vendor.sh --only dlc-ashes-urhrok --force   # 只重解一個最小的 DLC（35MB）
 #   tools/fetch-vendor.sh --steam-dir /path/to/TalesMajEyal # 手動指定 Steam 安裝目錄
+#   tools/fetch-vendor.sh --steam-dir vendor/t-engine4-src-1.7.6 # 也接受原始碼樹
 #   tools/fetch-vendor.sh --force                # 忽略已存在標記，全部重解
 #
 # 步驟名（--only 可重複給多個）：
@@ -19,9 +20,13 @@
 #
 # 全部都是純 zip，用 unzip -qo 解，不執行、不改動來源檔——只從 Steam 目錄讀，絕不寫進去
 # （AGENTS.md 鐵律 3）。
+# 也接受 tome-1.7.6.team、tome-1.7.6-gfx.team；同時存在時優先 Steam 檔名。
+# engine、tome、gfx 缺少就失敗；預設流程缺 DLC 時警告並跳過。
+# --only 明確指定的步驟（含 DLC）缺檔就失敗。
 #
 # 冪等：每一步在解壓前先檢查目的地是否已有該步驟獨有的標記檔／目錄，有就印「已存在，跳過」
 # 並直接下一步；--force 忽略標記、強制重解該步驟。
+# 解壓前寫入 pending 狀態，成功後才改為 complete；中斷／失敗後下次會重解。
 #
 # Steam 安裝目錄的偵測順序：
 #   1. --steam-dir 參數
@@ -42,11 +47,13 @@ MODULE_DST="$TOME_SRC/modules/tome"
 STEAM_DIR_ARG=""
 FORCE=0
 declare -a ONLY_STEPS=()
+declare -a SKIPPED_STEPS=()
+EXPLICIT_ONLY=0
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
-        --steam-dir) STEAM_DIR_ARG="$2"; shift ;;
-        --only) ONLY_STEPS+=("$2"); shift ;;
+        --steam-dir) [ "$#" -ge 2 ] || die "--steam-dir 缺少路徑"; STEAM_DIR_ARG="$2"; shift ;;
+        --only) EXPLICIT_ONLY=1; [ "$#" -ge 2 ] || die "--only 缺少步驟"; ONLY_STEPS+=("$2"); shift ;;
         --force) FORCE=1 ;;
         -h|--help) usage_from_header "$0"; exit 0 ;;
         *) die "未知參數: $1（-h 看說明）" ;;
@@ -77,52 +84,74 @@ resolve_steam_dir() {
         case " ${TRIED_STEAM_DIRS[*]} " in *" $c "*) continue ;; esac
         TRIED_STEAM_DIRS+=("$c")
         if [ -d "$c/game" ]; then
-            echo "$c"
+            STEAM_DIR="$c"
             return 0
         fi
     done
     return 1
 }
 
-STEAM_DIR="$(resolve_steam_dir)" || {
+resolve_steam_dir || {
     info "試過以下路徑，都找不到 game/ 子目錄："
     for c in "${TRIED_STEAM_DIRS[@]}"; do info "  - $c"; done
-    die "找不到 Tales of Maj'Eyal 的 Steam 安裝。用 --steam-dir <路徑> 或 export TOME_GAME_DIR=<路徑> 指定。"
+    die "找不到 Tales of Maj'Eyal 的來源。用 --steam-dir <Steam 安裝或原始碼樹> 或 export TOME_GAME_DIR=<路徑> 指定。"
 }
-ok "Steam 安裝目錄: $STEAM_DIR"
+ok "素材來源目錄: $STEAM_DIR"
 
 # ---- 單步解壓的共用邏輯 ------------------------------------------------------
 
 # extract_one <來源.zip 絕對路徑> <解到哪個目錄> <完成標記檔/目錄(相對解到目錄)> <人看的名字>
 extract_one() {
     local src="$1" dst="$2" marker="$3" label="$4"
-    [ -f "$src" ] || die "來源檔不存在: $src（Steam 安裝可能不完整或版本不是 1.7.6）"
-    if [ "$FORCE" -ne 1 ] && [ -e "$dst/$marker" ]; then
+    local state="$dst/.fetch-vendor-${marker//\//_}.state"
+    if [ "$FORCE" -ne 1 ] && [ -e "$dst/$marker" ] &&
+        { [ ! -e "$state" ] || [ "$(cat "$state")" = complete ]; }; then
         ok "$label 已存在，跳過（$dst/$marker）"
         return 0
     fi
     mkdir -p "$dst"
+    printf 'pending\n' > "$state"
     info "$label 解壓中：$src → $dst"
-    unzip -qo "$src" -d "$dst"
+    unzip -qo "$src" -d "$dst" || die "$label 解壓失敗；保留 pending 狀態，下次執行會重試"
     [ -e "$dst/$marker" ] || die "$label 解壓完但沒看到預期的 $marker，解壓可能不完整"
+    printf 'complete\n' > "$state"
     ok "$label 完成"
 }
 
+# fetch_one <目的地> <標記> <名稱> <必要:1/0> <候選來源...>
+fetch_one() {
+    local dst="$1" marker="$2" label="$3" required="$4" src
+    shift 4
+    for src in "$@"; do
+        if [ -f "$src" ]; then
+            extract_one "$src" "$dst" "$marker" "$label"
+            return 0
+        fi
+    done
+    info "$label 來源不存在，試過："
+    for src in "$@"; do info "  - $src"; done
+    [ "$required" -ne 1 ] && [ "$EXPLICIT_ONLY" -ne 1 ] || die "$label 是必要的素材，來源可能不完整或不是 1.7.6"
+    warn "$label 是可選素材，來源未提供，跳過"
+    SKIPPED_STEPS+=("$label")
+}
+
 step_engine() {
-    extract_one "$STEAM_DIR/game/engines/te4-1.7.6.teae" "$ENGINE_DST" "engine" "engine"
+    fetch_one "$ENGINE_DST" "engine" "engine" 1 "$STEAM_DIR/game/engines/te4-1.7.6.teae"
 }
 
 step_tome() {
-    extract_one "$STEAM_DIR/game/modules/tome.team" "$MODULE_DST" "mod" "tome 模組 Lua"
+    fetch_one "$MODULE_DST" "mod" "tome 模組 Lua" 1 \
+        "$STEAM_DIR/game/modules/tome.team" "$STEAM_DIR/game/modules/tome-1.7.6.team"
 }
 
 step_gfx() {
-    extract_one "$STEAM_DIR/game/modules/tome-gfx.team" "$MODULE_DST" "data/gfx" "tome 美術資產(gfx)"
+    fetch_one "$MODULE_DST" "data/gfx" "tome 美術資產(gfx)" 1 \
+        "$STEAM_DIR/game/modules/tome-gfx.team" "$STEAM_DIR/game/modules/tome-1.7.6-gfx.team"
 }
 
 step_dlc_one() {
     local name="$1" label="$2"
-    extract_one "$STEAM_DIR/game/dlcs/$name.teaac" "$DLC_DIR" "tome-$name" "DLC $label"
+    fetch_one "$DLC_DIR" "tome-$name" "DLC $label" 0 "$STEAM_DIR/game/dlcs/$name.teaac"
 }
 step_dlc_orcs()          { step_dlc_one "orcs" "orcs"; }
 step_dlc_cults()         { step_dlc_one "cults" "cults"; }
@@ -148,4 +177,8 @@ for step in "${ONLY_STEPS[@]}"; do
     esac
 done
 
-ok "vendor/ 還原完成（$(du -sh "$VENDOR_DIR" 2>/dev/null | cut -f1)）"
+if [ "${#SKIPPED_STEPS[@]}" -gt 0 ]; then
+    warn "vendor/ 可用素材已還原；跳過：${SKIPPED_STEPS[*]}"
+else
+    ok "vendor/ 還原完成（$(du -sh "$VENDOR_DIR" 2>/dev/null | cut -f1)）"
+fi

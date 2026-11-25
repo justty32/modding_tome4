@@ -1,0 +1,26 @@
+# 行尾統一 LF（使用者 2026-11-25 同意）。
+# 理由：工具鏈是 bash + Lua，CRLF 會讓 shebang 變成 `bash\r`，tools/*.sh 整支跑不起來；
+# 而公司機的工作區曾由 Windows git（autocrlf）簽出成 CRLF，從 WSL 提交會把 CRLF 寫進 repo。
+# eol=lf 會蓋過各機器的 core.autocrlf，兩台機器簽出的都是 LF。
+* text=auto eol=lf
+
+# 二進位檔：不做任何行尾轉換
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ogg  binary
+*.wav  binary
+*.mp4  binary
+*.ttf  binary
+*.teaa binary
+*.team binary
+*.teae binary
+*.zip  binary
+*.pdf  binary
+
+# 已經以 CRLF／混合行尾提交的既有檔：照原樣保留，這次不改它們的內容。
+# 要正規化請另開一批（tsv 是 ffh 匯入調查的證據檔；兩個 locale 檔歸漢化那邊）。
+wf/workflows/investigation/findings/ffh-import/*.tsv -text
+sub_proj/zh_mods/tome-improved-restauto-zh/data/locales/zh_hant.lua -text
+sub_proj/zh_mods/tome-mod-descriptions-zh/data/locales/zh_hant.lua -text

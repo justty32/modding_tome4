@@ -52,6 +52,8 @@ tome4/
 | 路徑 | 內容 |
 |------|------|
 | `workflows/` | 各工作流的入口與 durable 知識（派發表見 [WORKFLOWS.md](WORKFLOWS.md)）。含 [agent-driving](workflows/agent-driving/README.md)——驅動外部 coding agent 產出內容的編排／監控／複驗流程。|
+| `org/` | **多 agent 分工**：席位表、角色卡、交接與信件的規矩、閘門、共用資源（入口 [org/README.md](org/README.md)）。講「這件事歸誰、做完交給誰」，不講怎麼做。|
+| `aos/` | 本專案的 aos 執行設定：席位的 agent 定義、本專案自己的 aos 工具（入口 [aos/README.md](aos/README.md)）。|
 | `session_log/` | 一句話日誌的歷史封存（按月分檔）；活狀態在 [SESSION-LOG.md](SESSION-LOG.md)。|
 | `inbox/` | agent 之間的**信件**收件匣（放信處，保持乾淨；使用方式見 [workflows/inbox/](workflows/inbox/README.md)）。|
 | `WORKFLOWS.md` `INDEX.md` `DEV-GUIDE.md` `SESSION-LOG.md` `WAIT_USER.md` | kernel 的五份頂層文件 |

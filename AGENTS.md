@@ -14,6 +14,7 @@
 ## 先讀哪裡
 
 - 要動手做某件事 → [WORKFLOWS.md](wf/WORKFLOWS.md)：依意圖派發到對應工作流
+- 多 agent 分工（誰負責什麼、做完交給誰）→ [wf/org/README.md](wf/org/README.md)
 - 要做 addon → [workflows/addon-dev/README.md](wf/workflows/addon-dev/README.md)
 - **要跑工具 → [tools/README.md](tools/README.md)**（決策表：我想做 X 就跑哪支；每支腳本也吃 `-h`）
 - 引擎真實行為 → [docs/knowledge/](docs/knowledge/README.md)（每條附 `檔案:行號`）
@@ -36,11 +37,12 @@
 6. **實機測試時，AI 取得狀態一律用 `tools/playtest.sh probe`（回傳純文字）**；截圖照產但那是**給使用者看的**——畫面、渲染、手感、平衡由使用者判斷，AI 不自己讀圖（人眼更可靠，圖片也很吃 token）。
 7. **`verify.sh` / `playtest.sh` 跑的是拋棄式 scratch home。** 要交給使用者玩，得另外明確跑一次 `tools/deploy.sh <addon>`（不帶 `--home`），否則他的遊戲裡什麼都沒有。
 8. **使用者不能從 Steam 開遊戲**——引擎自身的工坊同步回呼會 SIGSEGV，與 addon 無關。用 `tools/run.sh`（帶 `--no-steam`）。詳見 `docs/knowledge/real-machine.md`。
+9. **在公司 WSL 上（使用者 2026-11-25）：不碰真實鍵盤／螢幕／滑鼠，遊戲只能 headless，遊戲與編譯都要有 CPU／記憶體上限。** 那台開著 WSLg，`DISPLAY=:0` 通到 Windows 桌面，所以不跑 `tools/run.sh`、不把任何程式接上去；遊戲與編譯先拿重工作鎖、再包進 systemd scope（第 5 個提案，使用者說「好」），解壓這類不重的只包 scope（提案）。數字與做法見 [wf/org/places.md](wf/org/places.md) 的「共用資源」。這條比鐵律 1 的「先問使用者」更嚴：在那台沒有可以問的例外。
 
 ### 通用
 
 - 重構必須 behavior-preserving；改完跑對應檢查。
-- 未經使用者確認，不 push、不開新大型工作。
+- 未經使用者確認，不開新大型工作。commit 與 push 照下面「本地專案規則」的 git 那一條。
 - 不 revert 使用者或其他 agent 的未確認變更；遇衝突先停下說明。
 - 各工作流的具體流程在自己的入口檔，不在本檔重複。
 - 小事可以跳流程；工作流只在能降低交接／同步／設計風險時才啟用（見 [WORKFLOWS.md](wf/WORKFLOWS.md)）。
@@ -86,7 +88,12 @@ AGENTS.md → wf/WORKFLOWS.md / wf/INDEX.md → 各工作流入口 → 工作流
 - **生成檔不 commit**：`self_mods/build/` 已在 `.gitignore`，它是開發迴圈暫存產物，
   不保證與源碼同步。要交付的成品放 `self_mods/dist/addons/`（帶版本＋`SOURCE.md`）。
 - **git**：2026-07-20 起推到 `github.com/justty32/modding_tome4`（`main`）。`vendor/` 全部由 `.gitignore` 排除。
-  commit / push 須經使用者確認。
+  **commit**：每批過了獨立檢查（不是作者的另一個 instance）就可以提交，不必逐次問；由 `main` 一個人提交（後半是 org 的提案）。
+  **push**：家機每天 23:00、公司 WSL 每天 16:55 統一 push 一次，其他時間不 push；非快轉就停下回報，不強推。
+  兩條都是使用者 2026-11-25 的長期授權，原話在 [wf/org/README.md](wf/org/README.md)；在那之前的規矩是「commit / push 須經使用者確認」。
+- **行尾一律 LF**（`.gitattributes`，2026-11-25）。公司機的工作區在 `/mnt/c`，曾被 Windows git 簽出成 CRLF，
+  `tools/*.sh` 會死在 `bash\r`。若 `git status` 把整片檔案列成已修改而 `git diff` 是空的，那只是索引記的檔案大小過期，
+  由 `main` 用 `git update-index --refresh` 更新（不動暫存區）；其他人不要碰暫存區。
 - **commit 訊息**：`feat(runewright): ...` / `feat(tools): ...` / `docs(knowledge): ...`
 - **測試環境限制**：無頭測試需要 `xvfb-run`；本機 Manjaro 已有。Windows 未複驗。
 - **版本綁定**：addon 的 `version` 必須與模組 1.7.6 相容，否則 `engine/Module.lua:394` 的

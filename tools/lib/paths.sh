@@ -16,7 +16,7 @@ TOME_GAME_DIR="${TOME_GAME_DIR:-$HOME/.steam/steam/steamapps/common/TalesMajEyal
 TOME_HOME="${TOME_HOME:-$HOME/.t-engine}"
 TOME_ADDONS_DIR="${TOME_ADDONS_DIR:-$TOME_HOME/4.0/addons}"
 # 唯讀原始碼真相層（引擎 + tome 模組的 Lua 源碼）
-TOME_SRC="${TOME_SRC:-$HOME/repo/moddings/tome4/vendor/t-engine4}"
+TOME_SRC="${TOME_SRC:-$MODKIT_ROOT/vendor/t-engine4}"
 
 # addon 原始碼放這裡，一個子目錄一個 addon
 MODS_DIR="${MODS_DIR:-$MODKIT_ROOT/self_mods}"

@@ -130,6 +130,19 @@ TOME_PLAYTEST_STATE=/tmp/my-session tools/playtest.sh start <addon> --cheat --bi
 
 需要參數就寫裸識別字 `ARG1`、`ARG2`，會被換成加好引號的 Lua 字串。
 
+## 還原引擎真相層
+
+`tools/fetch-vendor.sh` 依序偵測指定路徑、`TOME_GAME_DIR`、常見 Steam 安裝位置。
+沒有 Steam 的機器可明確指定官方原始碼樹：
+
+```bash
+tools/fetch-vendor.sh --steam-dir vendor/t-engine4-src-1.7.6
+```
+
+支援 Steam 與帶 `1.7.6` 的模組檔名；engine、tome、gfx 是必要素材；預設流程缺 DLC
+會警告並在收尾列出跳過項目，`--only` 明確指定的步驟缺檔則失敗。`--only`、`--force` 用法不變；解壓中斷後下次會重試未完成的步驟。
+公司 WSL 的解壓資源規範見 [共用資源](../wf/org/places.md#共用資源) 的對應列。
+
 ## 環境覆寫
 
 所有路徑都能用同名環境變數蓋掉（定義在 `lib/paths.sh`）：
