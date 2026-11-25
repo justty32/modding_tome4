@@ -52,6 +52,29 @@ systemd-run --user --scope --collect -p MemoryMax=2G -p CPUQuota=100% -p TasksMa
 
 兩種都一樣：`systemd-run` 失敗就停下回報，不改成直接跑。拿不到鎖也是回報，不繞過。分不清一件工作算不算重，就當重的。
 
+**直接開 Xvfb 試起引擎**（例外，只給這個席位與它的代班；2026-11-25 `main` 定，提案）：別的席位只走 `tools/verify.sh`、`tools/playtest.sh`；這個席位在建置引擎、做或修這些工具本身時，可以自己用 `xvfb-run -a` 起引擎。條件全部要滿足，下面的指令都做到了，照抄、只換 `<scratch>`：
+
+- 拿重工作鎖（`flock -w 600`，等不到就回報），包遊戲的 scope；
+- `timeout --kill-after=10s 90`：引擎收到 TERM 常常不退（2026-11-25 試起就是 137），沒有 `--kill-after` 會一直佔著全機共用的鎖；
+- 不接真桌面：`DISPLAY` 只能是 `xvfb-run` 給的；`WAYLAND_DISPLAY` 清空；音訊要擋 OpenAL：`ALSOFT_DRIVERS=null`、`PULSE_SERVER=unix:/nonexistent`（引擎的聲音只走 OpenAL，`SDL_AUDIODRIVER` 擋不到，`vendor/t-engine4-src-1.7.6/src/music.c:115`、`src/main.c:1523`）。代班從 `main` 派出時 shell 還帶著桌面的變數，所以這幾個要在指令裡給，不靠掛載時的環境；
+- cwd 是引擎目錄（`tools/lib/game.sh:66-67`）；
+- 參數 `--no-steam --no-web --flush-stdout --home <scratch>`，scratch 在 `/tmp/aos/modding_tome4/tools/`，先寫好 `<scratch>/.t-engine/4.0/settings/disable_all_connectivity.cfg`（內容 `disable_all_connectivity = true`，同 `tools/lib/scratch.sh:32`）。`--no-web` 擋不住連線：2026-11-25 第一次試起沒寫這個檔，引擎連上了 `profiles.te4.org` 並送出取新聞的請求（`/tmp/aos/modding_tome4/tools/engine-smoke.log:135,347`）。
+
+```bash
+S=/tmp/aos/modding_tome4/tools/<scratch>
+mkdir -p "$S/.t-engine/4.0/settings"
+printf 'disable_all_connectivity = true\n' > "$S/.t-engine/4.0/settings/disable_all_connectivity.cfg"
+mkdir -p /tmp/aos/arena_cheater/locks
+cd /home/guanyu/.local/share/tome4-headless &&
+flock -w 600 /tmp/aos/arena_cheater/locks/node.lock \
+  systemd-run --user --scope --collect -p MemoryMax=3G -p CPUQuota=200% -p TasksMax=256 -- \
+  env -u DISPLAY WAYLAND_DISPLAY= PULSE_SERVER=unix:/nonexistent ALSOFT_DRIVERS=null \
+      SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1 \
+  xvfb-run -a timeout --kill-after=10s 90 ./t-engine64 --no-steam --no-web --flush-stdout --home "$S"
+```
+
+這組條件合在一起還沒整段實跑過（試起那次沒寫連線檔、verify 那次走的是 `verify.sh`）；第一次照抄的人把 log 存起來，在 notes 記一筆。
+
 ## 交接
 
 | 收到誰的什麼 | 做什麼 | 然後給誰什麼 |

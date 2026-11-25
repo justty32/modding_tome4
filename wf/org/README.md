@@ -63,7 +63,7 @@
 使用者 2026-11-25 定的三條，只適用這台；家機照 [AGENTS.md](../../AGENTS.md) 鐵律 1。前兩條與第三條的「要有上限」是使用者的原話；「一次只跑一件」與數字來自第 5 個提案，使用者說了「好」。
 
 1. 不碰真實鍵盤、螢幕、滑鼠。這台開著 WSLg，`DISPLAY=:0`、Wayland、PulseAudio 都通到 Windows 桌面，所以不准把任何程式接上去，也不跑 `tools/run.sh`。
-2. 遊戲只能 headless 啟動：只走 `tools/verify.sh`、`tools/playtest.sh` 自己開的 Xvfb。
+2. 遊戲只能 headless 啟動。做法（提案）：只走 `tools/verify.sh`、`tools/playtest.sh` 自己開的 Xvfb；唯一例外是 `tools` 在建置引擎、做這些工具本身時可以直接 `xvfb-run`，條件寫在[它的角色卡](tools/README.md)。
 3. 遊戲與編譯都要有 CPU／記憶體上限，一次只跑一件。
 
 數字、鎖的路徑、每一條靠哪一層擋：[places](places.md) 的「共用資源」。

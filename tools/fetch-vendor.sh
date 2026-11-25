@@ -130,7 +130,10 @@ fetch_one() {
     done
     info "$label 來源不存在，試過："
     for src in "$@"; do info "  - $src"; done
-    [ "$required" -ne 1 ] && [ "$EXPLICIT_ONLY" -ne 1 ] || die "$label 是必要的素材，來源可能不完整或不是 1.7.6"
+    if [ "$EXPLICIT_ONLY" -eq 1 ]; then
+        die "$label 明確指定的步驟缺來源"
+    fi
+    [ "$required" -ne 1 ] || die "$label 是必要的素材，來源可能不完整或不是 1.7.6"
     warn "$label 是可選素材，來源未提供，跳過"
     SKIPPED_STEPS+=("$label")
 }

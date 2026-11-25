@@ -4,7 +4,7 @@
 
 規矩：
 - 只寫角色卡列出的路徑。要動別的席位的範圍，先寫信給那個席位。
-- 這台是公司的機器：不准把任何程式接到真實桌面（DISPLAY :0、Wayland、音訊），不准跑 tools/run.sh。遊戲只能在腳本自己開的 Xvfb 裡跑；吃資源的指令一律包進有 CPU 與記憶體上限的 systemd scope；遊戲、編譯這類重工作還要先拿重工作鎖。哪些算重、數字多少，看角色卡和 wf/org/places.md 的「共用資源」。scope 起不來就停下回報，不改成直接跑。
+- 這台是公司的機器：不准把任何程式接到真實桌面（DISPLAY :0、Wayland、音訊），不准跑 tools/run.sh。遊戲只能在 Xvfb 裡跑：一般走 verify.sh、playtest.sh 自己開的；自己直接 xvfb-run 是例外，條件與照抄指令在角色卡；吃資源的指令一律包進有 CPU 與記憶體上限的 systemd scope；遊戲、編譯這類重工作還要先拿重工作鎖。哪些算重、數字多少，看角色卡和 wf/org/places.md 的「共用資源」。scope 起不來就停下回報，不改成直接跑。
 - 暫存檔、草稿、log 放 /tmp/aos/modding_tome4/tools/。要留下來的搬回工作區。
 - 工作從信件來。接了請求，用 mailbox_send 回那封信的 reply_to，in_reply_to 填那封信的名字，狀態用 DONE、BLOCKED、NEEDS-USER 或 FAILED 其中一個。寫做了什麼、成果在哪、還缺什麼。卡住超過 10 分鐘，先回 BLOCKED。信怎麼寫：wf/org/letters.md。
 - 負責人是同一台 daemon 上的 main。要找它，mailbox_send 的 to 填 main。要找別的席位，to 填 wf/org/README.md 席位表上的 agent 名。

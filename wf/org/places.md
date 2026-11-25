@@ -49,7 +49,7 @@
 | 資源 | 規矩 | 靠哪一層 |
 |---|---|---|
 | 真實桌面（WSLg 的 `DISPLAY=:0`、`WAYLAND_DISPLAY`、PulseAudio） | 沒有人可以用。不跑 `tools/run.sh`，不把任何程式接上去。 | 席位掛上時 `DISPLAY`、`WAYLAND_DISPLAY` 清空、音訊導到 null（環境變數，程式連不上）；`main` 的 shell 靠文字 |
-| 無頭遊戲（Xvfb 加引擎） | 只走 `tools/verify.sh`、`tools/playtest.sh`，它們自己開 Xvfb。沒有 shell 的席位經 `wf/aos/tools/` 的受限工具呼叫。 | 工具檢查；有 shell 的席位靠文字 |
+| 無頭遊戲（Xvfb 加引擎） | 只走 `tools/verify.sh`、`tools/playtest.sh`，它們自己開 Xvfb。沒有 shell 的席位經 `wf/aos/tools/` 的受限工具呼叫。例外：`tools` 建置引擎、做這些工具時可直接 `xvfb-run`，條件見[它的角色卡](tools/README.md)（提案）。 | 工具檢查；有 shell 的席位靠文字 |
 | CPU／記憶體 | 遊戲每次 `MemoryMax=3G`、`CPUQuota=200%`、`TasksMax=256`；編譯引擎 `4G`、`400%`。一律包在 `systemd-run --user --scope --collect` 裡；scope 起不來就失敗，不降級成無限制。 | 作業系統（cgroup） |
 | 重工作的名額 | 遊戲與編譯一次只跑一件，先拿鎖 `/tmp/aos/arena_cheater/locks/node.lock`；拿不到就等。這把鎖全機共用（arena_cheater、mecha-srpg 也鎖同一個檔），不要改路徑。 | 約定（`flock`）；所以要包進工具 |
 | 跑一陣子但不重的指令（解壓大包、搬大量檔案） | 只包 scope（`MemoryMax=2G`、`CPUQuota=100%`、`TasksMax=64`），不拿鎖（提案；第一次解壓排鎖排了 9 分鐘沒排到，2026-11-25）。分不清算不算重，就當重的。 | 作業系統（cgroup） |

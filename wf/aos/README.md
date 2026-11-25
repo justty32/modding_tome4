@@ -17,7 +17,7 @@
 ## 做定義
 
 - 用 `agent_def`：`new`（template `agent-fsm`，路徑 `wf/aos/defs/<席位>`），再用 `system`、`llm`、`tools` 三個 op 或檔案工具改那份抄本，最後 `check`。
-- 系統文字從 [defs/tools/system.txt](defs/tools/system.txt) 抄，換掉席位名、角色卡路徑與暫存路徑。它只說「你是誰、先讀哪些檔、always-on 的規矩」；職責寫在角色卡。
+- 系統文字從 [defs/tools/system.txt](defs/tools/system.txt) 抄，換掉席位名、角色卡路徑與暫存路徑；第 7 行「自己直接 xvfb-run 是例外」只屬於 `tools`，抄給別的席位時刪掉。它只說「你是誰、先讀哪些檔、always-on 的規矩」；職責寫在角色卡。
 - 出廠的範本與別人的定義不手改。
 
 ## 掛席位
