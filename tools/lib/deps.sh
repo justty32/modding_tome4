@@ -27,6 +27,7 @@ require_headless_tools() {
 
 # playtest.sh 額外需要截圖與裁切
 require_screenshot_tools() {
-    require_cmd import  "pacman -S imagemagick"
-    require_cmd magick  "pacman -S imagemagick"
+    require_cmd import "pacman -S imagemagick / apt install imagemagick"
+    MAGICK="$(command -v magick || command -v convert || true)"
+    [ -n "$MAGICK" ] || die "找不到 magick 或 convert（pacman -S imagemagick / apt install imagemagick）"
 }

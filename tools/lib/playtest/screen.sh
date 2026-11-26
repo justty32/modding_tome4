@@ -38,7 +38,7 @@ cmd_shot() { read_state; _shot "${1:?需要截圖名}"; }
 cmd_zoom() {
     require_screenshot_tools
     local name="$1" w="$2" h="$3" x="$4" y="$5"
-    magick "$SHOTS/p_$name.png" -crop "${w}x${h}+${x}+${y}" -resize 180% "$SHOTS/z_$name.png" \
+    "$MAGICK" "$SHOTS/p_$name.png" -crop "${w}x${h}+${x}+${y}" -resize 180% "$SHOTS/z_$name.png" \
         || die "裁切失敗"
     echo "$SHOTS/z_$name.png"
 }

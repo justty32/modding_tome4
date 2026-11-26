@@ -1,0 +1,27 @@
+{
+  "description": "透過受限啟動器執行 ToME lint、verify 或 playtest。Example: {\"operation\":\"help\",\"args\":[]}",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "operation": {
+        "type": "string",
+        "description": "help、lint、verify 或 playtest"
+      },
+      "args": {
+        "type": "array",
+        "description": "指令參數陣列，不經 shell 展開；playtest lua 不開放",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "operation",
+      "args"
+    ]
+  },
+  "errors": [
+    "ArgumentsBad",
+    "RunFailed"
+  ]
+}

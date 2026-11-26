@@ -1,0 +1,14 @@
+{
+  "summary": "透過受限啟動器執行 ToME lint、verify 或 playtest。Example: {\"operation\":\"help\",\"args\":[]}",
+  "resource": "cpu",
+  "side_effect": true,
+  "idempotent": false,
+  "deterministic": false,
+  "interrupt": "unsafe",
+  "parallel": false,
+  "arbitrary_exec": false,
+  "cost": {
+    "time_ms": 100
+  },
+  "timeout_ms": 0
+}

@@ -15,20 +15,17 @@
   - `tools` 席位要依序做完四件：① 解出引擎真相層 `vendor/t-engine4/`；② 用 `vendor/t-engine4-src-1.7.6`
     在 repo 外編無頭引擎；③ 受限啟動工具（Xvfb、資源上限、重工作鎖）；④ 用一個已知會過的 addon
     跑通 lint 到 verify，並量記憶體峰值（上限的數字要靠它調）。一次只派一件，做完對過證據再派下一件。
-    ① **完成**（2026-11-25）：engine、tome、gfx 三包解完（452M），中途中斷過一次、續跑解完；兩輪冪等重跑 exit 0。
-    這批（org 文件、`.gitattributes`、`fetch-vendor.sh`）過了兩輪 Opus 獨立檢查，已提交、未 push；報告在
-    `/tmp/aos/modding_tome4/main/review-round{1,2}.md`（重開機會清掉）。
+    ① **完成**（2026-11-25）：engine、tome、gfx 三包解完（452M）；兩輪冪等重跑 exit 0。
   - **接手點（main）**：
-    - ② **完成**：引擎在 `~/.local/share/tome4-headless/`（`t-engine64` 加 `game` symlink，可當 `TOME_GAME_DIR`），
-      編譯峰值 387MB、Xvfb 試起到主選單、峰值 332MB（證據 `/tmp/aos/modding_tome4/tools/build-engine-flags.log`、`engine-smoke.log`）。
-      發現：`--no-web` 擋不住連線，試起時連上了 `profiles.te4.org` 並送出取新聞的請求；之後一律靠 scratch 的 `disable_all_connectivity`。
-    - 順序改成先 ④ 再 ③（啟動器要包的就是 verify，先量到峰值）。④ **完成**：`TOME_GAME_DIR=~/.local/share/tome4-headless`
-      跑 `tome-magecraft` lint 50 Lua 過、verify 11 項 selfcheck 全過（exit 0），峰值 231MB、無 OOM，log 無 `profiles.te4.org`
-      （`/tmp/aos/modding_tome4/tools/verify-step4.log`、`verify-step4-connectivity.log`）。
-    - 這批（fetch-vendor 訊息小修、tools notes、試起例外與照抄指令）過了兩輪 Opus 檢查，已提交。
-    - 下一步：③ 受限啟動器，開工信草稿 `/tmp/aos/modding_tome4/main/letter-phase0-3.md`（含每種情況表；
-      順帶請 `tools` 修 `notes.md:17` 的過時句與 `:49` 的 `bash -n` 存證）。
-    - 給使用者的數字：遊戲上限 3G，實測 verify 231MB、試起主選單 332MB；編譯上限 4G，實測 387MB。要不要調由使用者決定。
+    - ①②④ 與 org 文件已提交並 push（`157b98a`、`b331f69`，2026-11-26 使用者說「push吧」）。
+      ② 引擎在 `~/.local/share/tome4-headless/`（可當 `TOME_GAME_DIR`）；`--no-web` 擋不住連線，一律靠 scratch 的 `disable_all_connectivity`。
+    - ③ **完成並提交**：受限啟動器 `tools/guarded.sh`（加 `tools/lib/guard-*.sh`）、aos 工具 `wf/aos/tools/tome_guard/`、情況表 `tools/tests/guard/`
+      （22 列全 PASS，真 aos 三項成功）；兩輪 Opus 檢查，第二輪「通過但有小問題」。第 0 步四件全部完成。
+    - 第二輪留下的（已寄 `tools`）：**N1 中**——經 playtest 的 `do … key ctrl+l type <lua>` 能在引擎 Lua 跑 `io.popen`，等於任意 shell，
+      能接上 `DISPLAY=:0`；metainfo 卻標 `arbitrary_exec:false`。**掛到沒有 shell 的席位之前要先處理**；要不要限制 `do type`／`--cheat` 由使用者決定。
+      其餘低級：啟動 1 秒窗口誤回 69、rg 出錯時 76 偵測 fail-open、`-h` 出現在任一參數就 exit 0、呼叫者被 SIGKILL 時成孤兒、manifest 漏檔。
+    - **等使用者**：playtest 持鎖時間預設（`tools` 建議 1800 秒、硬上限 3600；等鎖 600；verify 300／600；lint 120／300），先照建議做、標提案。
+    - 給使用者的數字：遊戲上限 3G，實測 verify 231MB、試起主選單 332MB、playtest 518–554MB；編譯上限 4G，實測 387MB。要不要調由使用者決定。
     - 留待以後：`AGENTS.md`、`tools/README.md` 超過 8192 bytes；`.fetch-vendor-*.state` 日後另批移到
       `vendor/.fetch-vendor-state`（`tools` 的建議）；Fresh clone 一節與 `docs/knowledge/README.md` 寫死家機路徑
       （等編引擎跑通，把「這台從零做起」寫成獨立一頁，`AGENTS.md` 只留連結）。

@@ -7,6 +7,8 @@
 
 | 我想…… | 指令 | 要多久 |
 |---|---|---|
+| 公司 WSL／沒有 shell 的席位：受限驗證 | `tools/guarded.sh lint <addon>` / `tools/guarded.sh verify <addon>` | 秒／1–3 分 |
+| 受限遊玩 session（整段持鎖、逾時自動清理） | `tools/guarded.sh playtest start <addon> --cheat --birth default` | 3–5 分 |
 | 改完程式碼，先確認沒打錯字 | `tools/lint.sh <addon>` | 秒 |
 | 確認 addon 真的會被引擎載入 | `tools/verify.sh <addon>` | 1–3 分 |
 | 確認遊戲邏輯真的對 | `tools/playtest.sh start <addon> --cheat --birth default` | 3–5 分 |
@@ -16,6 +18,24 @@
 | 在**真實桌面**開遊戲（需先問使用者） | `tools/run.sh` | 30 秒 |
 
 `<addon>` 三種寫法都吃：`runewright`、`tome-runewright`、完整路徑。
+
+## 受限入口（公司 WSL）
+
+先設定本席位私有目錄，例如 `export TOME_GUARD_ROOT=/tmp/aos/modding_tome4/tools/guard`。
+使用 `tools/guarded.sh playtest probe state` 取得狀態，最後 `tools/guarded.sh playtest stop`。
+同一個 root 一次只能一段 session；不同席位用不同 root。每次輸出 `guard_log=`，保留完整 log、scratch 與峰值；不自動刪別人的檔。
+
+- lint 固定 2G／100%／64 scope；verify、整段 playtest 固定 3G／200%／256，先拿全機共用鎖。
+- 等鎖最多 600 秒。持鎖預設 verify 300 秒、playtest 1800 秒；`TOME_GUARD_SECONDS` 可調，硬上限各為 600／3600 秒；lint 預設120、上限300。時間預設仍是提案。
+- playtest start 返回後，常駐 broker 仍持鎖與 scope；probe/do/stop 都進同一 broker。沒 stop 會 TERM，10 秒後 KILL；systemd 另有到期後備上限。逾時退出碼124、等鎖75、取消130/143；清理失敗70、連線域名偵測76。
+- 環境清空 DISPLAY／Wayland，OpenAL null、Pulse 指向不存在的 socket；只有內部 Xvfb display 可用。scratch 寫 disable_all_connectivity，run.log 出現 profiles.te4.org 判失敗。這不是 OS 網路隔離，沒有聲稱封包層斷網。
+- `TOME_GAME_DIR` 仍可覆寫；未設時先找 Steam，再找 `~/.local/share/tome4-headless`，不改 paths.sh。addon 僅收 self_mods 下的名稱；不提供直接 playtest lua 子命令，但 do 可操作 Lua console，非程式碼隔離。
+- 退出碼另有64（參數/root錯誤）、69（session不存在或supervisor失聯）、73（session啟動鎖/既有session）；75也表示client序列鎖10秒逾時。systemd-run啟動失敗保留其原碼，不專用70。
+- client Ctrl-C/TERM會取消整段session。supervisor失聯時client回69；既有scope仍活著就不允許新start，待systemd到期後下次start自動記69恢復，保留舊job不刪除。舊版殘留也可在確認scope inactive後重新start，不需刪scratch。
+- 若scope連KILL也無法停止，為避免工作重疊會持鎖等待（可能無限期，需人工介入）；正常上限不適用此OS故障情況。
+- aos 工具在 `wf/aos/tools/tome_guard`，參數例如 `{"operation":"verify","args":["tome-magecraft"]}`。部署時必須給各席位獨立 TOME_GUARD_ROOT（未設直接失敗）；工具不收任意 shell 命令／環境。
+
+有 shell 的人仍能直接跑其他程式，所以這是受限入口，不是安全沙箱；沒有 shell 的席位只掛這個 aos 工具。既有 verify.sh／playtest.sh 對外用法不變。
 
 ## 驗證分層：越後面越貴也越真
 
@@ -152,3 +172,12 @@ TOME_GAME_DIR=/opt/tome tools/verify.sh tome-relics
 ```
 
 `MODKIT_ROOT` 由腳本自身位置推導，所以整包 modkit 搬到哪都不用改設定。
+
+
+## 受限入口回歸情況表
+
+`bash tools/tests/guard/run.sh /tmp/aos/modding_tome4/tools/review-v4 tome-magecraft`
+
+輸出目錄須尚不存在；重跑換新目錄。此入口包輕工作 scope，依序跑完整情況表並印每列 PASS／FAIL、實際與預期退出碼；非全過則退出1。fixture只在輸出目錄產生、不拿共用重工作鎖；真遊戲列經 guarded.sh 拿鎖並用私有 Xvfb／遊戲scope。等鎖仍至多600秒，scope失敗不降級。需要已建好的無頭引擎、addon及既有依賴。
+
+結果為 `results.jsonl`、`summary.json`、各列log與 `manifest.json`（含driver及受測腳本SHA256/mtime）。覆蓋成功、一般失敗、scope拒絕、鎖忙、逾時、INT/TERM、啟動等鎖取消、無stop、清理拒絕、失聯恢復、hidden log及broker76。清理拒絕與broker的下層是fixture；OOM、不可殺死OS行程、任意訊號時序不在測試範圍。真正aos掛載入口仍須另以tome_guard實跑lint／verify／playtest，不以shell driver冒充。

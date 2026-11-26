@@ -17,6 +17,7 @@
 | 它是還沒做完的事？ | [SESSION-LOG](../SESSION-LOG.md)；只有 `main` 寫，其他人寫在信裡 |
 | 它是要問使用者的事？ | [WAIT_USER](../WAIT_USER.md) 或 user zone 的信；都經 `main` |
 | 它是暫存：log、scratch home、截圖、草稿？ | `/tmp/aos/modding_tome4/<席位>/`（不進版控，重開機會清掉） |
+| 它是證據要靠它重產的測試 driver 或 fixture？ | repo 裡（`tools/tests/` 等該席位的範圍），不放 `/tmp`。2026-11-25 到 26 之間機器重開，交給獨立檢查的整批證據連同 driver 一起消失（提案） |
 
 `wf/` 只放要長期留的東西。還在動的（進度、等使用者的題目）不放 `wf/org/`。
 
@@ -53,7 +54,7 @@
 | CPU／記憶體 | 遊戲每次 `MemoryMax=3G`、`CPUQuota=200%`、`TasksMax=256`；編譯引擎 `4G`、`400%`。一律包在 `systemd-run --user --scope --collect` 裡；scope 起不來就失敗，不降級成無限制。 | 作業系統（cgroup） |
 | 重工作的名額 | 遊戲與編譯一次只跑一件，先拿鎖 `/tmp/aos/arena_cheater/locks/node.lock`；拿不到就等。這把鎖全機共用（arena_cheater、mecha-srpg 也鎖同一個檔），不要改路徑。 | 約定（`flock`）；所以要包進工具 |
 | 跑一陣子但不重的指令（解壓大包、搬大量檔案） | 只包 scope（`MemoryMax=2G`、`CPUQuota=100%`、`TasksMax=64`），不拿鎖（提案；第一次解壓排鎖排了 9 分鐘沒排到，2026-11-25）。分不清算不算重，就當重的。 | 作業系統（cgroup） |
-| playtest 的 state 目錄 | 每個席位自己一份：`TOME_PLAYTEST_STATE=/tmp/aos/modding_tome4/<席位>/playtest`。共用預設值會互相 `rm -rf`（[tools/README](../../tools/README.md)）。 | 文字（還沒有工具強制；受限啟動器做好後改由它設） |
+| playtest 的 state 目錄 | 每個席位自己一份：`TOME_PLAYTEST_STATE=/tmp/aos/modding_tome4/<席位>/playtest`。共用預設值會互相 `rm -rf`（[tools/README](../../tools/README.md)）。 | 工具檢查：經 `tools/guarded.sh` 時由它依 `TOME_GUARD_ROOT` 設（沒給 root 就拒絕）；直接跑腳本的人靠文字 |
 | 模型 slot | llm kernel 全機 8 個；本專案同時掛著的席位最多 3 個（提案）。 | 文字 |
 | git 的暫存區與提交 | 只有 `main`。其他席位只用唯讀的 git 指令。 | 文字 |
 | `vendor/` | 唯讀（[AGENTS.md](../../AGENTS.md) 鐵律 3）。解壓只經 `tools/fetch-vendor.sh`。 | 文字 |
