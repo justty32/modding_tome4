@@ -176,8 +176,8 @@ TOME_GAME_DIR=/opt/tome tools/verify.sh tome-relics
 
 ## 受限入口回歸情況表
 
-`bash tools/tests/guard/run.sh /tmp/aos/modding_tome4/tools/review-v4 tome-magecraft`
+`bash tools/tests/guard/run.sh /tmp/aos/modding_tome4/tools/review-v7 tome-magecraft`
 
-輸出目錄須尚不存在；重跑換新目錄。此入口包輕工作 scope，依序跑完整情況表並印每列 PASS／FAIL、實際與預期退出碼；非全過則退出1。fixture只在輸出目錄產生、不拿共用重工作鎖；真遊戲列經 guarded.sh 拿鎖並用私有 Xvfb／遊戲scope。等鎖仍至多600秒，scope失敗不降級。需要已建好的無頭引擎、addon及既有依賴。
+明確給定的輸出目錄須尚不存在；不給參數會 mktemp 新建目錄。第三參數 `--fixtures-only` 可跳過真遊戲列。此入口包輕工作 scope，依序跑完整情況表並印每列 PASS／FAIL、實際與預期退出碼；非全過則退出1。fixture只在輸出目錄產生、不取得共用重工作鎖，但 stale fixture 的 supervisor 仍開啟 node.lock 檔；真遊戲列經 guarded.sh 拿鎖並用私有 Xvfb／遊戲scope。等鎖仍至多600秒，scope失敗不降級。需要已建好的無頭引擎、addon及既有依賴。
 
-結果為 `results.jsonl`、`summary.json`、各列log與 `manifest.json`（含driver及受測腳本SHA256/mtime）。覆蓋成功、一般失敗、scope拒絕、鎖忙、逾時、INT/TERM、啟動等鎖取消、無stop、清理拒絕、失聯恢復、hidden log及broker76。清理拒絕與broker的下層是fixture；OOM、不可殺死OS行程、任意訊號時序不在測試範圍。真正aos掛載入口仍須另以tome_guard實跑lint／verify／playtest，不以shell driver冒充。
+結果為 `results.jsonl`、`summary.json`、各列log與 `manifest.json`（含driver及受測腳本SHA256/mtime）。覆蓋成功、一般失敗、scope拒絕、鎖忙、逾時、INT/TERM/HUP、HUP輸出失敗仍129、help轉送、root正規化、慢發布、rg錯誤74、啟動等鎖取消、無stop、清理拒絕、失聯恢復、hidden log及broker76。清理拒絕與broker的下層是fixture；OOM、不可殺死OS行程、任意訊號時序不在測試範圍。真正aos掛載入口仍須另以tome_guard實跑lint／verify／playtest，不以shell driver冒充。

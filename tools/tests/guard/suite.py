@@ -178,7 +178,7 @@ with (OUT/'broker-error.log').open('w') as log:
                env=environment('broker-error', PATH=str(bad_rg.parent)+':'+os.environ['PATH']),
                stdout=log, stderr=sp.STDOUT, timeout=30)
     record('broker-rg-error', p.returncode, 74)
-# --help is literal do input, never a successful top-level help shortcut.
+# --help is forwarded to the subordinate, not a top-level help shortcut.
 (OUT/'help-session').mkdir()
 job_help = OUT/'help-session/job.help'
 job_help.mkdir()
@@ -196,6 +196,17 @@ with (OUT/'do-help-literal.log').open('w') as log:
     (request/'output').write_text('fixture command executed\n')
     (request/'result').write_text('0\n')
     record('do-help-literal', p.wait(timeout=30), 0)
+# A failed output sink must not replace the HUP cancellation status.
+with open('/dev/full', 'w') as log:
+    p = sp.Popen(['/usr/bin/bash', str(REPO/'tools/guarded.sh'), 'lint', ADDON], cwd=REPO,
+                 env=environment('hup-output-error', PATH=delay_path), stdout=log, stderr=sp.STDOUT)
+    wait_for(lambda: any((OUT/'hup-output-error').glob('job.*/unit')))
+    time.sleep(.2)
+    p.send_signal(signal.SIGHUP)
+    record('hup-output-error', p.wait(timeout=30), 129)
+if len(sys.argv) > 4 and sys.argv[4] == '--fixtures-only':
+    (OUT/'summary.json').write_text(json.dumps(RESULTS, ensure_ascii=False, indent=2))
+    sys.exit(int(any(not r['passed'] for r in RESULTS)))
 # Real game rows: guarded.sh acquires the shared lock and enforces game scope limits.
 run('lint', ['lint', ADDON], 0)
 run('verify', ['verify', ADDON], 0)

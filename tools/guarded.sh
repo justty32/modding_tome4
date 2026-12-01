@@ -42,6 +42,7 @@ check_job() {
     if [[ ! -f "$job/supervisor" && -n "${supervisor:-}" ]]; then
         kill -0 "$supervisor" 2>/dev/null && return 0
     fi
+    job_alive && return 0
     [[ ! -f "$job/result" ]] || return 0
     echo 'supervisor 已失聯；等待既有 scope 自動到期，未啟動新工作' >&2
     return 69
@@ -109,7 +110,7 @@ printf '%s\n' "$unit.scope" > "$job/unit"
 printf '%s\n' "$mode" > "$job/mode"
 setsid nohup bash "$ROOT/tools/lib/guard-supervisor.sh" "$ROOT" "$job" "$unit" "$mode" "$wait_s" "$seconds" > "$job/supervisor.log" 2>&1 < /dev/null &
 supervisor=$!
-cancel() { touch "$job/cancel"; wait "$supervisor" || true; cat "$job/worker.log" 2>/dev/null || true; cat "$job/supervisor.log"; echo "guard_log=$job"; exit "$1"; }
+cancel() { touch "$job/cancel"; wait "$supervisor" || true; cat "$job/worker.log" 2>/dev/null || true; cat "$job/supervisor.log" || true; echo "guard_log=$job" || true; exit "$1"; }
 trap 'cancel 130' INT
 trap 'cancel 143' TERM
 trap 'cancel 129' HUP

@@ -43,7 +43,14 @@ bash tools/tests/guard/run.sh /tmp/aos/modding_tome4/tools/review-v6 tome-magecr
 ## N1–N7 收尾
 
 - 最終版重產結果：`/tmp/aos/modding_tome4/tools/review-v6/summary.json`、`manifest.json`，driver log 在同層 `review-v6-driver.log`；真 aos 的工作 root 是 `review-v6-aos`。這些是可消失暫存證據，不是永久交付。
-- 新增14列覆蓋首位 help／非首位 help64、時間錯誤訊息、dotdot/symlink root64、supervisor延遲2秒發布不誤報69、發布前HUP等待安全取消、HUP129、cleanup/broker rg錯誤74、do type --help真正入request而非提前help。
+- 新增14列覆蓋首位 help／非首位 help64、時間錯誤訊息、dotdot/symlink root64、supervisor延遲2秒發布不誤報69、發布前HUP等待安全取消、HUP129、cleanup/broker rg錯誤74、do type --help照送給下層而非提前help（不代表下層會把它當文字輸入）。
 - root先 realpath -m 再檢查 /tmp 範圍；這不是防惡意同步替換 symlink 的檔案系統沙箱。rg 讀取錯誤令原成功變74，若原工作已有失敗則保留原失敗碼並記錯誤。
 - client SIGKILL 無法 trap：既有 supervisor 仍可能排鎖／執行，依原期限收尾；未加 client存活強制政策，避免 start返回後把正常 session取消。HUP 已 trap。
 - tools_def check、bash -n、Python AST、git diff --check 通過；完成時無 tome4-guard scope。manifest 包含 _tooldef/_entry/deps/screen；尚未測真IM7、OOM、不可殺死scope、每個指令邊界訊號。
+
+## 第七輪後四項低級修正
+
+- check_job 在發布窗口補第二次 job_alive；cancel 的 supervisor log/echo 忽略輸出錯誤，避免 HUP 後回報碼被覆蓋。
+- do --help 的測試僅證明照送下層；xdotool 仍可能把它當選項，log -h 同理。此次不改 screen.sh／console.sh，也不改 N1 互動能力。
+- run.sh 不帶參數改 mktemp 新目錄；明確目錄仍需尚不存在。第三參數 --fixtures-only 可只跑 fixture；README 覆蓋清單和 node.lock 說明同步。
+- `bash tools/tests/guard/run.sh /tmp/aos/modding_tome4/tools/review-v7 tome-magecraft --fixtures-only`：28/28 PASS，manifest SHA 全符。新加 /dev/full 輸出失敗的 HUP129，非真終端 EIO 實測；慢發布/HUP/轉送等相關舊列全部重跑。bash -n、Python AST、git diff --check 通過；此次未跑真遊戲／真 aos（main 說不必），沒有微秒窗口定序注入測試。證據仍是會消失的 /tmp，重產方式在 repo。

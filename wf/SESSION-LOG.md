@@ -22,7 +22,7 @@
     - ③ **完成並提交**：受限啟動器 `tools/guarded.sh`（加 `tools/lib/guard-*.sh`）、aos 工具 `wf/aos/tools/tome_guard/`、情況表 `tools/tests/guard/`
       （22 列全 PASS，真 aos 三項成功）；兩輪 Opus 檢查，第二輪「通過但有小問題」。第 0 步四件全部完成。
     - 第二輪留下的 N1–N7：`tools` 已修（2026-12-01 `DONE`；N1 只改標示為 `arbitrary_exec:true`，`do`／`--cheat` 行為未改），
-      最終版情況表 36/36 PASS、真 aos 三項成功（`/tmp/aos/modding_tome4/tools/review-v6/`）。獨立檢查「通過但有小問題」，已提交；剩 4 條低級（`guarded.sh:41-45` 極小競態、`--help` 經 xdotool 的措辭、`tools/README.md:179-183` 過期、cancel 回報碼）已寄 `tools`。
+      最終版情況表 36/36 PASS、真 aos 三項成功（`/tmp/aos/modding_tome4/tools/review-v6/`）。獨立檢查「通過但有小問題」，已提交；剩 4 條低級 `tools` 也修完、fixture 28/28 過、`main` 讀 diff 後提交。啟動器這條線收尾。
     - **等使用者（N1）**：playtest 的 `do` 能經 Lua console 跑 `io.popen`＝任意執行，能接上真桌面。選項：1 保留、靠規矩；
       2 aos 版拒絕 type／--cheat 或白名單鍵；3 另做 OS 隔離（namespace 換掉 `/tmp/.X11-unix`、藏 WSLg、斷網）。
       `main` 建議 1，並在開 `dev` 之前把 3 做成一件小工作。**沒有 shell 的席位用 `tome_guard` 之前要先有答案。**
