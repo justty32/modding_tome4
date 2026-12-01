@@ -9,7 +9,7 @@
       },
       "args": {
         "type": "array",
-        "description": "指令參數陣列，不經 shell 展開；playtest lua 不開放",
+        "description": "指令參數陣列，不經 shell 展開；do 可經 Lua console 執行任意程式，非沙箱",
         "items": {
           "type": "string"
         }

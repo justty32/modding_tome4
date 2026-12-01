@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # 重產受限入口情況表（含真遊戲，僅私有 Xvfb）。
 # 用法：bash tools/tests/guard/run.sh [輸出目錄] [addon]
-# 預設輸出 /tmp/aos/modding_tome4/tools/review-v4；目錄必須尚不存在。
+# 預設輸出 /tmp/aos/modding_tome4/tools/review-v6；目錄必須尚不存在。
 # driver 自包輕工作 scope；真遊戲經 guarded.sh 拿共用鎖並開遊戲 scope。
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../../.." && pwd)"
-out="${1:-/tmp/aos/modding_tome4/tools/review-v4}"
+out="$(realpath -m -- "${1:-/tmp/aos/modding_tome4/tools/review-v6}")"
 addon="${2:-tome-magecraft}"
 if [[ "$out" != /tmp/aos/modding_tome4/tools/* || -e "$out" ]]; then
     echo '輸出須為 /tmp/aos/modding_tome4/tools 下尚不存在的目錄' >&2; exit 64

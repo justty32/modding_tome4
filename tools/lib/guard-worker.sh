@@ -24,9 +24,12 @@ cleanup() {
     if [[ "$mode" == playtest ]]; then
         bash "$root/tools/playtest.sh" stop >> "$job/cleanup.log" 2>&1 || { echo 'playtest 清理失敗'; rc=70; }
     fi
-    if rg --hidden --no-ignore -l 'profiles\.te4\.org' "$job" --glob 'run.log' > "$job/connectivity-matches"; then
+    scan_rc=0
+    rg --hidden --no-ignore -l 'profiles\.te4\.org' "$job" --glob 'run.log' > "$job/connectivity-matches" || scan_rc=$?
+    if (( scan_rc == 0 )); then
         echo '錯誤：run.log 出現 profiles.te4.org'; (( rc != 0 )) || rc=76
     fi
+    if (( scan_rc > 1 )); then echo "錯誤：無法檢查連線 log" >&2; (( rc != 0 )) || rc=74; fi
     echo "worker_exit=$rc"
     exit "$rc"
 }
@@ -58,6 +61,9 @@ while :; do
         rm -f "$req/pending"
         [[ "${cmd[0]}" != stop ]] || exit "$rc"
     done
-    if rg -q 'profiles\.te4\.org' "$TOME_PLAYTEST_STATE/run.log"; then exit 76; fi
+    scan_rc=0
+    rg -l 'profiles\.te4\.org' "$TOME_PLAYTEST_STATE/run.log" > /dev/null || scan_rc=$?
+    if (( scan_rc == 0 )); then exit 76; fi
+    if (( scan_rc > 1 )); then echo '錯誤：無法檢查連線 log' >&2; exit 74; fi
     sleep 0.2
 done

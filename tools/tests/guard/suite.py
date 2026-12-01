@@ -59,7 +59,9 @@ def manifest():
     paths = list((REPO / 'tools/tests/guard').glob('*'))
     paths += [REPO / p for p in ['tools/guarded.sh', 'tools/lib/guard-supervisor.sh',
               'tools/lib/guard-worker.sh', 'wf/aos/tools/tome_guard/tool.py',
-              'wf/aos/tools/tome_guard/_metainfo.json']]
+              'wf/aos/tools/tome_guard/_metainfo.json',
+              'wf/aos/tools/tome_guard/_tooldef.json', 'wf/aos/tools/tome_guard/_entry.json',
+              'tools/lib/deps.sh', 'tools/lib/playtest/screen.sh']]
     rows = [dict(path=str(p.relative_to(REPO)), sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
                  mtime_ns=p.stat().st_mtime_ns) for p in paths if p.is_file()]
     (OUT / 'manifest.json').write_text(json.dumps(rows, indent=2))
@@ -70,13 +72,38 @@ manifest()
 reject = fixture('reject-bin', 'systemd-run', 'echo fixture-scope-rejected; exit 42\n')
 path = str(reject.parent) + ':' + os.environ['PATH']
 run('scope-failure', ['lint', ADDON], 42, environment('scope-failure', PATH=path))
+# Parser/root failures must happen before creating jobs or invoking a scope.
+run('help-first', ['--help'], 0)
+run('help-late', ['verify', ADDON, '--help'], 64)
+run('bad-time', ['lint', ADDON], 64, environment('bad-time', TOME_GUARD_SECONDS='bad'))
+record('bad-time-message', int('時間必須' in (OUT/'bad-time.log').read_text()), 1)
+run('root-dotdot', ['lint', ADDON], 64, environment('unused', TOME_GUARD_ROOT='/tmp/../home'))
+(OUT/'outside-link').symlink_to('/home', target_is_directory=True)
+run('root-symlink', ['lint', ADDON], 64, environment('unused', TOME_GUARD_ROOT=OUT/'outside-link'/'guard'))
+# Delay only supervisor startup before it can publish its PID, not the client.
+fixture('delay-bin', 'bash', '[[ "$1" != */guard-supervisor.sh ]] || sleep 2\nexec /usr/bin/bash "$@"\n')
+fixture('delay-bin', 'systemd-run', 'exit 42\n')
+delay_path = str(OUT/'delay-bin')+':'+os.environ['PATH']
+run('slow-publication', ['lint', ADDON], 42, environment('slow-publication', PATH=delay_path))
+with (OUT/'publication-cancel.log').open('w') as log:
+    p = sp.Popen(['/usr/bin/bash', str(REPO/'tools/guarded.sh'), 'lint', ADDON], cwd=REPO,
+                 env=environment('publication-cancel', PATH=delay_path), stdout=log, stderr=sp.STDOUT)
+    wait_for(lambda: any((OUT/'publication-cancel').glob('job.*/unit')))
+    time.sleep(.2)
+    p.send_signal(signal.SIGHUP)
+    record('publication-cancel', p.wait(timeout=30), 129)
+    delayed_job = next((OUT/'publication-cancel').glob('job.*'))
+    record('publication-cancel-result', int((delayed_job/'result').read_text()), 143)
 slow = fixture('fixtures', 'slow-lua', 'sleep 60\n')
 fail = fixture('fixtures', 'fail-lua', 'exit 1\n')
 run('ordinary-failure', ['lint', ADDON], 1, environment('ordinary-failure', LUA_BIN=fail))
 run('timeout', ['lint', ADDON], 124, environment('timeout', LUA_BIN=slow, TOME_GUARD_SECONDS=2))
 net = fixture('fixtures', 'network-lua', 'mkdir -p "$TMPDIR/.hidden"; echo profiles.te4.org > "$TMPDIR/.hidden/run.log"\n')
 run('hidden-network', ['lint', ADDON], 76, environment('hidden-network', LUA_BIN=net))
-for name, sig, code in [('term', signal.SIGTERM, 143), ('int', signal.SIGINT, 130)]:
+bad_rg = fixture('rg-error-bin', 'rg', 'echo fixture-rg-error >&2; exit 2\n')
+run('cleanup-rg-error', ['lint', ADDON], 74,
+    environment('cleanup-rg-error', PATH=str(bad_rg.parent)+':'+os.environ['PATH']))
+for name, sig, code in [('term', signal.SIGTERM, 143), ('int', signal.SIGINT, 130), ('hup', signal.SIGHUP, 129)]:
     with (OUT / (name + '.log')).open('w') as log:
         p = sp.Popen(['bash', str(REPO / 'tools/guarded.sh'), 'lint', ADDON], cwd=REPO,
                      env=environment(name, LUA_BIN=slow), stdout=log, stderr=sp.STDOUT,
@@ -105,7 +132,7 @@ old.mkdir(parents=True)
 (old / 'unit').write_text('fixture-nonexistent.scope\n')
 (old / 'ready').touch()
 run('stale-probe', ['playtest', 'probe', 'state'], 69, environment('stale'))
-# Mock flock only here so fixture startup does not touch the machine lock.
+# Mock flock here: no lock is acquired, but supervisor still opens the shared lock file.
 fixture('stale-bin', 'flock', 'exit 0\n')
 fixture('stale-bin', 'systemctl', 'exit 3\n')
 fixture('stale-bin', 'systemd-run', 'exit 42\n')
@@ -140,6 +167,35 @@ with (OUT/'broker.log').open('w') as log:
     with (job/'playtest/run.log').open('a') as f:
         f.write('fixture profiles.te4.org\n')
     record('broker-network', broker.wait(timeout=30), 76)
+# Broker scan errors fail closed, using the same real worker and fake subordinate.
+job_error = OUT/'broker-error-job'
+job_error.mkdir()
+(job_error/'args').write_bytes(b'start\0fixture\0')
+with (OUT/'broker-error.log').open('w') as log:
+    p = sp.run(['systemd-run', '--user', '--scope', '--collect', '-p', 'MemoryMax=2G',
+                '-p', 'CPUQuota=100%', '-p', 'TasksMax=64', '--', 'bash',
+                str(REPO/'tools/lib/guard-worker.sh'), str(fake), str(job_error), 'playtest'],
+               env=environment('broker-error', PATH=str(bad_rg.parent)+':'+os.environ['PATH']),
+               stdout=log, stderr=sp.STDOUT, timeout=30)
+    record('broker-rg-error', p.returncode, 74)
+# --help is literal do input, never a successful top-level help shortcut.
+(OUT/'help-session').mkdir()
+job_help = OUT/'help-session/job.help'
+job_help.mkdir()
+(job_help/'ready').touch()
+(OUT/'help-session/session').write_text(str(job_help))
+pid = os.getpid()
+token = Path(f'/proc/{pid}/stat').read_text().split()[21]
+(job_help/'supervisor').write_text(f'{pid} {token}\n')
+with (OUT/'do-help-literal.log').open('w') as log:
+    p = sp.Popen(['bash', str(REPO/'tools/guarded.sh'), 'playtest', 'do', 'literal', 'type', '--help'],
+                 env=environment('help-session'), stdout=log, stderr=sp.STDOUT)
+    wait_for(lambda: any(job_help.glob('request.*/pending')))
+    request = next(job_help.glob('request.*'))
+    record('do-help-args', int(b'type\0--help\0' in (request/'args').read_bytes()), 1)
+    (request/'output').write_text('fixture command executed\n')
+    (request/'result').write_text('0\n')
+    record('do-help-literal', p.wait(timeout=30), 0)
 # Real game rows: guarded.sh acquires the shared lock and enforces game scope limits.
 run('lint', ['lint', ADDON], 0)
 run('verify', ['verify', ADDON], 0)

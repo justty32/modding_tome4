@@ -23,13 +23,13 @@ except ModuleNotFoundError as _e:
 # ---- your tool: change the lines below ----
 
 
-@fn.tool(description='透過受限啟動器執行 ToME lint、verify 或 playtest。Example: {"operation":"help","args":[]}', meta={"side_effect": True, "timeout_ms": 0, "idempotent": False, "deterministic": False, "parallel": False, "interrupt": "unsafe"})
+@fn.tool(description='透過受限啟動器執行 ToME lint、verify 或 playtest。Example: {"operation":"help","args":[]}', meta={"side_effect": True, "timeout_ms": 0, "idempotent": False, "deterministic": False, "parallel": False, "interrupt": "unsafe", "arbitrary_exec": True, "cost": {"time_ms": 300000}})
 def tome_guard(operation: str, args: list[str]) -> dict:
     """執行受限 ToME 指令並回傳退出碼、文字與 log 路徑。
 
     Args:
       operation: help、lint、verify 或 playtest
-      args: 指令參數陣列，不經 shell 展開；playtest lua 不開放
+      args: 指令參數陣列，不經 shell 展開；do 可經 Lua console 執行任意程式，非沙箱
     """
     import os
     import pathlib
@@ -41,7 +41,7 @@ def tome_guard(operation: str, args: list[str]) -> dict:
         raise ValueError("args 必須是字串陣列")
     root = pathlib.Path(__file__).resolve().parents[4]
     env = {key: value for key, value in os.environ.items()
-           if key in ("HOME", "USER", "LOGNAME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "AOS_AGENT_NAME")}
+           if key in ("HOME", "USER", "LOGNAME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS")}
     env["PATH"] = "/usr/local/bin:/usr/bin:/bin"
     guard_root = os.environ.get("TOME_GUARD_ROOT")
     if not guard_root and operation != "help":

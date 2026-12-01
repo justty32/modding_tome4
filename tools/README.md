@@ -27,15 +27,15 @@
 
 - lint 固定 2G／100%／64 scope；verify、整段 playtest 固定 3G／200%／256，先拿全機共用鎖。
 - 等鎖最多 600 秒。持鎖預設 verify 300 秒、playtest 1800 秒；`TOME_GUARD_SECONDS` 可調，硬上限各為 600／3600 秒；lint 預設120、上限300。時間預設仍是提案。
-- playtest start 返回後，常駐 broker 仍持鎖與 scope；probe/do/stop 都進同一 broker。沒 stop 會 TERM，10 秒後 KILL；systemd 另有到期後備上限。逾時退出碼124、等鎖75、取消130/143；清理失敗70、連線域名偵測76。
-- 環境清空 DISPLAY／Wayland，OpenAL null、Pulse 指向不存在的 socket；只有內部 Xvfb display 可用。scratch 寫 disable_all_connectivity，run.log 出現 profiles.te4.org 判失敗。這不是 OS 網路隔離，沒有聲稱封包層斷網。
+- playtest start 返回後，常駐 broker 仍持鎖與 scope；probe/do/stop 都進同一 broker。沒 stop 會 TERM，10 秒後 KILL；systemd 另有到期後備上限。逾時退出碼124、等鎖75、取消129/130/143；清理失敗70、連線檢查出錯74、連線域名偵測76。
+- 環境清空 DISPLAY／Wayland，OpenAL null、Pulse 指向不存在的 socket；正常工具流程僅使用內部 Xvfb display（不是桌面 socket 隔離）。scratch 寫 disable_all_connectivity，run.log 出現 profiles.te4.org 判失敗。這不是 OS 網路隔離，沒有聲稱封包層斷網。
 - `TOME_GAME_DIR` 仍可覆寫；未設時先找 Steam，再找 `~/.local/share/tome4-headless`，不改 paths.sh。addon 僅收 self_mods 下的名稱；不提供直接 playtest lua 子命令，但 do 可操作 Lua console，非程式碼隔離。
 - 退出碼另有64（參數/root錯誤）、69（session不存在或supervisor失聯）、73（session啟動鎖/既有session）；75也表示client序列鎖10秒逾時。systemd-run啟動失敗保留其原碼，不專用70。
-- client Ctrl-C/TERM會取消整段session。supervisor失聯時client回69；既有scope仍活著就不允許新start，待systemd到期後下次start自動記69恢復，保留舊job不刪除。舊版殘留也可在確認scope inactive後重新start，不需刪scratch。
+- client HUP/Ctrl-C/TERM會取消整段session。supervisor失聯時client回69；既有scope仍活著就不允許新start，待systemd到期後下次start自動記69恢復，保留舊job不刪除。舊版殘留也可在確認scope inactive後重新start，不需刪scratch。
 - 若scope連KILL也無法停止，為避免工作重疊會持鎖等待（可能無限期，需人工介入）；正常上限不適用此OS故障情況。
 - aos 工具在 `wf/aos/tools/tome_guard`，參數例如 `{"operation":"verify","args":["tome-magecraft"]}`。部署時必須給各席位獨立 TOME_GUARD_ROOT（未設直接失敗）；工具不收任意 shell 命令／環境。
 
-有 shell 的人仍能直接跑其他程式，所以這是受限入口，不是安全沙箱；沒有 shell 的席位只掛這個 aos 工具。既有 verify.sh／playtest.sh 對外用法不變。
+即使沒有 shell，do 仍可用 key/type 開 Lua console，經 io.popen 執行任意程式（讀碼確認、未實測），故 aos metadata 標 arbitrary_exec=true。清 DISPLAY 不是 OS 隔離，任意程式可自行指定 :0；公司 WSL 規矩仍禁止呼叫者接真桌面／Wayland／音訊。是否限制互動待使用者決定。client SIGKILL 無法 trap，已啟動的 supervisor 仍會排鎖並按期限完成；HUP 可取消。這是受限入口，不是安全沙箱。既有 verify.sh／playtest.sh 對外用法不變。
 
 ## 驗證分層：越後面越貴也越真
 
